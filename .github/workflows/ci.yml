@@ -33,5 +33,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Move local Supabase ports out of the runner's way
+        # The hosted runner already has something listening on 54322, so
+        # shift every 543xx port in the CI copy of the config to 553xx.
+        run: |
+          sudo ss -ltnp | grep ':543' || true
+          sed -i 's/543\([0-9][0-9]\)/553\1/g' supabase/config.jsonc
       - run: npx supabase start -x studio,imgproxy,vector,logflare,supavisor,edge-runtime,postgres-meta,mailpit
       - run: npx supabase test db
