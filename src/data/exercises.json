@@ -1,0 +1,2407 @@
+[
+ {
+  "id": "cable_goblet_squat",
+  "name": "Cable goblet squat",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "quads": 1,
+   "glutes": 1,
+   "adductors": 0.5
+  },
+  "pattern": "squat",
+  "compound": true,
+  "neverToFailure": true,
+  "perSide": false,
+  "cues": [
+   "Hold the handle at your chest, elbows down",
+   "Sit between your heels, knees track over toes",
+   "Stand tall without leaning back"
+  ],
+  "mistakes": [
+   "Heels lifting",
+   "Knees caving in"
+  ],
+  "swaps": [
+   "goblet_squat_db",
+   "leg_press",
+   "smith_squat"
+  ],
+  "speedianceSetup": "Both pulleys at the lowest position, one handle (or both handles together) held at the chest, step back until the cable is taut."
+ },
+ {
+  "id": "speediance_back_squat",
+  "name": "Speediance barbell back squat",
+  "requires": [
+   [
+    "speediance_gym_monster"
+   ],
+   [
+    "speediance_barbell"
+   ]
+  ],
+  "muscles": {
+   "quads": 1,
+   "glutes": 1,
+   "adductors": 0.5
+  },
+  "pattern": "squat",
+  "compound": true,
+  "neverToFailure": true,
+  "perSide": false,
+  "cues": [
+   "Bar on upper back, brace before each rep",
+   "Push the floor away, keep chest up",
+   "Control the way down"
+  ],
+  "mistakes": [
+   "Rounding the lower back",
+   "Cutting depth as it gets hard"
+  ],
+  "swaps": [
+   "cable_goblet_squat",
+   "barbell_back_squat"
+  ],
+  "speedianceSetup": "Pulleys locked to the footboard, Speediance barbell attached to both arms. The number on screen is per arm."
+ },
+ {
+  "id": "barbell_back_squat",
+  "name": "Barbell back squat",
+  "requires": [
+   [
+    "barbell"
+   ],
+   [
+    "rack"
+   ]
+  ],
+  "muscles": {
+   "quads": 1,
+   "glutes": 1,
+   "adductors": 0.5
+  },
+  "pattern": "squat",
+  "compound": true,
+  "neverToFailure": true,
+  "perSide": false,
+  "cues": [
+   "Brace, then unrack",
+   "Sit down and slightly back",
+   "Drive up through mid-foot"
+  ],
+  "mistakes": [
+   "Good-morning out of the hole",
+   "Knees caving in"
+  ],
+  "swaps": [
+   "smith_squat",
+   "leg_press",
+   "hack_squat"
+  ]
+ },
+ {
+  "id": "goblet_squat_db",
+  "name": "Dumbbell goblet squat",
+  "requires": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "muscles": {
+   "quads": 1,
+   "glutes": 1,
+   "adductors": 0.5
+  },
+  "pattern": "squat",
+  "compound": true,
+  "neverToFailure": true,
+  "perSide": false,
+  "cues": [
+   "Hold one dumbbell at the chest",
+   "Elbows inside knees at the bottom"
+  ],
+  "mistakes": [
+   "Leaning forward"
+  ],
+  "swaps": [
+   "cable_goblet_squat",
+   "leg_press"
+  ]
+ },
+ {
+  "id": "smith_squat",
+  "name": "Smith machine squat",
+  "requires": [
+   [
+    "smith_machine"
+   ]
+  ],
+  "muscles": {
+   "quads": 1,
+   "glutes": 1,
+   "adductors": 0.5
+  },
+  "pattern": "squat",
+  "compound": true,
+  "neverToFailure": true,
+  "perSide": false,
+  "cues": [
+   "Feet slightly in front of the bar",
+   "Full, controlled depth"
+  ],
+  "mistakes": [
+   "Bouncing at the bottom"
+  ],
+  "swaps": [
+   "barbell_back_squat",
+   "hack_squat"
+  ]
+ },
+ {
+  "id": "hack_squat",
+  "name": "Hack squat",
+  "requires": [
+   [
+    "hack_squat"
+   ]
+  ],
+  "muscles": {
+   "quads": 1,
+   "glutes": 0.5,
+   "adductors": 0.5
+  },
+  "pattern": "squat",
+  "compound": true,
+  "neverToFailure": true,
+  "perSide": false,
+  "cues": [
+   "Back flat on the pad",
+   "Knees forward, go deep"
+  ],
+  "mistakes": [
+   "Half reps"
+  ],
+  "swaps": [
+   "leg_press",
+   "smith_squat"
+  ]
+ },
+ {
+  "id": "leg_press",
+  "name": "Leg press",
+  "requires": [
+   [
+    "leg_press"
+   ]
+  ],
+  "muscles": {
+   "quads": 1,
+   "glutes": 0.5,
+   "adductors": 0.5
+  },
+  "pattern": "squat",
+  "compound": true,
+  "neverToFailure": true,
+  "perSide": false,
+  "cues": [
+   "Lower until hips are about to curl",
+   "Press through the whole foot"
+  ],
+  "mistakes": [
+   "Locking knees hard",
+   "Hips lifting off the seat"
+  ],
+  "swaps": [
+   "hack_squat",
+   "smith_squat"
+  ]
+ },
+ {
+  "id": "barbell_hip_thrust",
+  "name": "Barbell hip thrust",
+  "requires": [
+   [
+    "barbell",
+    "speediance_barbell"
+   ],
+   [
+    "flat_bench",
+    "adjustable_bench"
+   ]
+  ],
+  "muscles": {
+   "glutes": 1
+  },
+  "pattern": "hip_thrust",
+  "compound": true,
+  "neverToFailure": true,
+  "perSide": false,
+  "cues": [
+   "Upper back on the bench edge, chin tucked",
+   "Drive hips up, ribs down",
+   "Pause and squeeze at the top"
+  ],
+  "mistakes": [
+   "Arching the lower back at the top",
+   "Pushing through the toes"
+  ],
+  "swaps": [
+   "glute_bridge",
+   "hip_thrust_machine",
+   "smith_hip_thrust"
+  ],
+  "speedianceSetup": "Speediance barbell attached with both pulleys locked to the footboard, bench across the front. Per-arm load on screen."
+ },
+ {
+  "id": "hip_thrust_machine",
+  "name": "Hip thrust machine",
+  "requires": [
+   [
+    "hip_thrust_machine"
+   ]
+  ],
+  "muscles": {
+   "glutes": 1
+  },
+  "pattern": "hip_thrust",
+  "compound": true,
+  "neverToFailure": true,
+  "perSide": false,
+  "cues": [
+   "Pad on hips, ribs down",
+   "Full lockout with a squeeze"
+  ],
+  "mistakes": [
+   "Overarching"
+  ],
+  "swaps": [
+   "barbell_hip_thrust",
+   "smith_hip_thrust"
+  ]
+ },
+ {
+  "id": "smith_hip_thrust",
+  "name": "Smith machine hip thrust",
+  "requires": [
+   [
+    "smith_machine"
+   ],
+   [
+    "flat_bench",
+    "adjustable_bench"
+   ]
+  ],
+  "muscles": {
+   "glutes": 1
+  },
+  "pattern": "hip_thrust",
+  "compound": true,
+  "neverToFailure": true,
+  "perSide": false,
+  "cues": [
+   "Bar padded over the hips",
+   "Shins vertical at the top"
+  ],
+  "mistakes": [
+   "Feet too far out"
+  ],
+  "swaps": [
+   "barbell_hip_thrust",
+   "hip_thrust_machine"
+  ]
+ },
+ {
+  "id": "glute_bridge",
+  "name": "Glute bridge",
+  "requires": [],
+  "muscles": {
+   "glutes": 1,
+   "hamstrings": 0.5
+  },
+  "pattern": "hip_thrust",
+  "compound": true,
+  "neverToFailure": true,
+  "perSide": false,
+  "cues": [
+   "Feet flat, drive through heels",
+   "Squeeze at the top for a second"
+  ],
+  "mistakes": [
+   "Arching instead of extending the hips"
+  ],
+  "swaps": [
+   "barbell_hip_thrust"
+  ]
+ },
+ {
+  "id": "barbell_rdl",
+  "name": "Barbell Romanian deadlift",
+  "requires": [
+   [
+    "barbell",
+    "speediance_barbell"
+   ]
+  ],
+  "muscles": {
+   "hamstrings": 1,
+   "glutes": 0.5,
+   "lower_back": 0.5
+  },
+  "pattern": "hinge",
+  "compound": true,
+  "neverToFailure": true,
+  "perSide": false,
+  "cues": [
+   "Soft knees, push hips back",
+   "Bar stays close to the legs",
+   "Stop when hamstrings are stretched"
+  ],
+  "mistakes": [
+   "Rounding the back",
+   "Squatting the weight down"
+  ],
+  "swaps": [
+   "db_rdl",
+   "single_leg_rdl",
+   "cable_pull_through"
+  ],
+  "speedianceSetup": "Speediance barbell on both arms with pulleys at the lowest position (or locked to the footboard). Per-arm load on screen."
+ },
+ {
+  "id": "db_rdl",
+  "name": "Dumbbell Romanian deadlift",
+  "requires": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "muscles": {
+   "hamstrings": 1,
+   "glutes": 0.5,
+   "lower_back": 0.5
+  },
+  "pattern": "hinge",
+  "compound": true,
+  "neverToFailure": true,
+  "perSide": false,
+  "cues": [
+   "Dumbbells slide down the thighs",
+   "Hips back, neutral spine"
+  ],
+  "mistakes": [
+   "Bending the knees too much"
+  ],
+  "swaps": [
+   "barbell_rdl",
+   "single_leg_rdl"
+  ]
+ },
+ {
+  "id": "single_leg_rdl",
+  "name": "Single-leg Romanian deadlift",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster",
+    "dumbbells"
+   ]
+  ],
+  "muscles": {
+   "hamstrings": 1,
+   "glutes": 0.5
+  },
+  "pattern": "hinge",
+  "compound": true,
+  "neverToFailure": true,
+  "perSide": true,
+  "cues": [
+   "Hips square to the floor",
+   "Reach the free leg back"
+  ],
+  "mistakes": [
+   "Opening the hip"
+  ],
+  "swaps": [
+   "barbell_rdl",
+   "db_rdl"
+  ],
+  "speedianceSetup": "One pulley at the lowest position, handle in the opposite hand to the standing leg."
+ },
+ {
+  "id": "cable_pull_through",
+  "name": "Cable pull-through",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "glutes": 1,
+   "hamstrings": 0.5
+  },
+  "pattern": "hinge",
+  "compound": true,
+  "neverToFailure": true,
+  "perSide": false,
+  "cues": [
+   "Rope between the legs, walk out",
+   "Hinge back, then snap the hips forward"
+  ],
+  "mistakes": [
+   "Pulling with the arms"
+  ],
+  "swaps": [
+   "barbell_rdl",
+   "barbell_hip_thrust"
+  ],
+  "speedianceSetup": "Both pulleys at the lowest position, rope attached, facing away from the machine."
+ },
+ {
+  "id": "bulgarian_split_squat",
+  "name": "Bulgarian split squat",
+  "requires": [
+   [
+    "flat_bench",
+    "adjustable_bench",
+    "step"
+   ]
+  ],
+  "muscles": {
+   "quads": 1,
+   "glutes": 1,
+   "adductors": 0.5
+  },
+  "pattern": "lunge",
+  "compound": true,
+  "neverToFailure": true,
+  "perSide": true,
+  "cues": [
+   "Rear foot on the bench, most weight on the front leg",
+   "Lower straight down",
+   "Slight forward lean for more glutes"
+  ],
+  "mistakes": [
+   "Front foot too close",
+   "Bouncing off the back knee"
+  ],
+  "swaps": [
+   "reverse_lunge",
+   "smith_split_squat",
+   "leg_press"
+  ],
+  "speedianceSetup": "Hold one handle in each hand with both pulleys at the lowest position, or use body weight."
+ },
+ {
+  "id": "smith_split_squat",
+  "name": "Smith machine split squat",
+  "requires": [
+   [
+    "smith_machine"
+   ]
+  ],
+  "muscles": {
+   "quads": 1,
+   "glutes": 1,
+   "adductors": 0.5
+  },
+  "pattern": "lunge",
+  "compound": true,
+  "neverToFailure": true,
+  "perSide": true,
+  "cues": [
+   "Long stance, torso tall",
+   "Back knee to just above the floor"
+  ],
+  "mistakes": [
+   "Pushing off the back leg"
+  ],
+  "swaps": [
+   "bulgarian_split_squat",
+   "reverse_lunge"
+  ]
+ },
+ {
+  "id": "reverse_lunge",
+  "name": "Reverse lunge",
+  "requires": [],
+  "muscles": {
+   "quads": 1,
+   "glutes": 1,
+   "adductors": 0.5
+  },
+  "pattern": "lunge",
+  "compound": true,
+  "neverToFailure": true,
+  "perSide": true,
+  "cues": [
+   "Step back, lower under control",
+   "Drive through the front heel"
+  ],
+  "mistakes": [
+   "Front knee caving"
+  ],
+  "swaps": [
+   "bulgarian_split_squat",
+   "smith_split_squat"
+  ],
+  "speedianceSetup": "Optional: hold handles with pulleys at the lowest position."
+ },
+ {
+  "id": "seated_cable_leg_curl",
+  "name": "Seated cable leg curl",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ],
+   [
+    "flat_bench",
+    "adjustable_bench"
+   ]
+  ],
+  "muscles": {
+   "hamstrings": 1
+  },
+  "pattern": "knee_flexion",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Ankle strap on, sit on the bench facing the machine",
+   "Curl the heel under, control the return"
+  ],
+  "mistakes": [
+   "Hips lifting",
+   "Cutting range short"
+  ],
+  "swaps": [
+   "leg_curl_machine",
+   "lying_leg_curl"
+  ],
+  "speedianceSetup": "One pulley at mid-low height, ankle strap on. Sit on the bench facing the machine."
+ },
+ {
+  "id": "leg_curl_machine",
+  "name": "Seated leg curl machine",
+  "requires": [
+   [
+    "leg_curl_machine"
+   ]
+  ],
+  "muscles": {
+   "hamstrings": 1
+  },
+  "pattern": "knee_flexion",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Knees lined up with the pivot",
+   "Lean forward slightly for a bigger stretch"
+  ],
+  "mistakes": [
+   "Swinging the weight"
+  ],
+  "swaps": [
+   "seated_cable_leg_curl",
+   "lying_leg_curl"
+  ]
+ },
+ {
+  "id": "lying_leg_curl",
+  "name": "Lying leg curl",
+  "requires": [
+   [
+    "lying_leg_curl"
+   ]
+  ],
+  "muscles": {
+   "hamstrings": 1
+  },
+  "pattern": "knee_flexion",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Hips pressed into the pad",
+   "Slow lowering"
+  ],
+  "mistakes": [
+   "Hips rising"
+  ],
+  "swaps": [
+   "leg_curl_machine",
+   "seated_cable_leg_curl"
+  ]
+ },
+ {
+  "id": "reclined_cable_leg_extension",
+  "name": "Reclined cable leg extension",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ],
+   [
+    "flat_bench",
+    "adjustable_bench"
+   ]
+  ],
+  "muscles": {
+   "quads": 1
+  },
+  "pattern": "knee_extension",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Ankle strap on, recline on the bench",
+   "Straighten the knee fully, lower slowly"
+  ],
+  "mistakes": [
+   "Kicking with momentum"
+  ],
+  "swaps": [
+   "leg_extension_machine"
+  ],
+  "speedianceSetup": "One pulley at the lowest position behind you, ankle strap on, bench reclined facing away from the machine."
+ },
+ {
+  "id": "leg_extension_machine",
+  "name": "Leg extension machine",
+  "requires": [
+   [
+    "leg_extension_machine"
+   ]
+  ],
+  "muscles": {
+   "quads": 1
+  },
+  "pattern": "knee_extension",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Knee lined up with the pivot",
+   "Squeeze at the top"
+  ],
+  "mistakes": [
+   "Lifting hips off the seat"
+  ],
+  "swaps": [
+   "reclined_cable_leg_extension"
+  ]
+ },
+ {
+  "id": "standing_calf_raise",
+  "name": "Standing calf raise",
+  "requires": [],
+  "muscles": {
+   "calves": 1
+  },
+  "pattern": "calf",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Full stretch at the bottom",
+   "Rise onto the big toe, pause"
+  ],
+  "mistakes": [
+   "Bouncing"
+  ],
+  "swaps": [
+   "calf_raise_machine",
+   "leg_press_calf_raise"
+  ],
+  "speedianceSetup": "Stand on the footboard or a step holding handles (pulleys at the lowest position)."
+ },
+ {
+  "id": "calf_raise_machine",
+  "name": "Calf raise machine",
+  "requires": [
+   [
+    "calf_raise_machine"
+   ]
+  ],
+  "muscles": {
+   "calves": 1
+  },
+  "pattern": "calf",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Pause in the stretch",
+   "Full height at the top"
+  ],
+  "mistakes": [
+   "Short reps"
+  ],
+  "swaps": [
+   "standing_calf_raise",
+   "leg_press_calf_raise"
+  ]
+ },
+ {
+  "id": "leg_press_calf_raise",
+  "name": "Leg press calf raise",
+  "requires": [
+   [
+    "leg_press"
+   ]
+  ],
+  "muscles": {
+   "calves": 1
+  },
+  "pattern": "calf",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Balls of feet on the platform edge",
+   "Slow and full range"
+  ],
+  "mistakes": [
+   "Bending the knees"
+  ],
+  "swaps": [
+   "standing_calf_raise"
+  ]
+ },
+ {
+  "id": "cable_hip_abduction",
+  "name": "Cable hip abduction",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "glutes": 0.5
+  },
+  "pattern": "hip_abduction",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": true,
+  "cues": [
+   "Ankle strap on the far leg, stand side-on",
+   "Lead with the heel, slight forward lean"
+  ],
+  "mistakes": [
+   "Leaning the torso to lift higher"
+  ],
+  "swaps": [
+   "hip_abduction_machine",
+   "banded_abduction"
+  ],
+  "repRange": [
+   12,
+   15
+  ],
+  "speedianceSetup": "One pulley at the lowest position, ankle strap on the leg further from the machine."
+ },
+ {
+  "id": "hip_abduction_machine",
+  "name": "Hip abduction machine",
+  "requires": [
+   [
+    "hip_abduction_machine"
+   ]
+  ],
+  "muscles": {
+   "glutes": 0.5
+  },
+  "pattern": "hip_abduction",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Lean forward slightly",
+   "Pause at full opening"
+  ],
+  "mistakes": [
+   "Slamming the pads together"
+  ],
+  "swaps": [
+   "cable_hip_abduction",
+   "banded_abduction"
+  ],
+  "repRange": [
+   12,
+   15
+  ]
+ },
+ {
+  "id": "banded_abduction",
+  "name": "Banded hip abduction",
+  "requires": [
+   [
+    "bands"
+   ]
+  ],
+  "muscles": {
+   "glutes": 0.5
+  },
+  "pattern": "hip_abduction",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Band above the knees",
+   "Push knees out against the band"
+  ],
+  "mistakes": [
+   "Rocking the torso"
+  ],
+  "swaps": [
+   "cable_hip_abduction"
+  ],
+  "repRange": [
+   12,
+   15
+  ]
+ },
+ {
+  "id": "cable_kickback",
+  "name": "Cable kickback",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "glutes": 1,
+   "hamstrings": 0.5
+  },
+  "pattern": "hip_extension",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": true,
+  "cues": [
+   "Ankle strap on, hinge slightly forward",
+   "Kick back and slightly out, squeeze the glute"
+  ],
+  "mistakes": [
+   "Arching the lower back"
+  ],
+  "swaps": [
+   "glute_bridge",
+   "cable_pull_through"
+  ],
+  "repRange": [
+   12,
+   15
+  ],
+  "speedianceSetup": "One pulley at the lowest position, ankle strap on the working leg, hold the frame."
+ },
+ {
+  "id": "cable_adduction",
+  "name": "Cable hip adduction",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "adductors": 1
+  },
+  "pattern": "hip_adduction",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": true,
+  "cues": [
+   "Ankle strap on the near leg",
+   "Bring the leg across the body"
+  ],
+  "mistakes": [
+   "Swinging"
+  ],
+  "swaps": [
+   "adductor_machine"
+  ],
+  "repRange": [
+   12,
+   15
+  ],
+  "speedianceSetup": "One pulley at the lowest position, ankle strap on the leg closest to the machine."
+ },
+ {
+  "id": "adductor_machine",
+  "name": "Hip adduction machine",
+  "requires": [
+   [
+    "hip_adduction_machine"
+   ]
+  ],
+  "muscles": {
+   "adductors": 1
+  },
+  "pattern": "hip_adduction",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Controlled squeeze",
+   "Stretch under control"
+  ],
+  "mistakes": [
+   "Bouncing out of the stretch"
+  ],
+  "swaps": [
+   "cable_adduction"
+  ],
+  "repRange": [
+   12,
+   15
+  ]
+ },
+ {
+  "id": "floor_seated_lat_pulldown",
+  "name": "Floor-seated lat pulldown (two handles)",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "lats": 1,
+   "upper_back": 0.5,
+   "biceps": 0.5
+  },
+  "pattern": "vertical_pull",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Sit tall, arms reaching up",
+   "Pull elbows down to the ribs",
+   "Let the shoulders rise at the top"
+  ],
+  "mistakes": [
+   "Leaning far back",
+   "Shrugging"
+  ],
+  "swaps": [
+   "half_kneeling_single_arm_pulldown",
+   "lat_pulldown_machine",
+   "pull_up"
+  ],
+  "speedianceSetup": "Both arms at the highest position, one handle each, sit on the floor in front of the machine."
+ },
+ {
+  "id": "half_kneeling_single_arm_pulldown",
+  "name": "Half-kneeling single-arm pulldown",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "lats": 1,
+   "biceps": 0.5
+  },
+  "pattern": "vertical_pull",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": true,
+  "cues": [
+   "Kneel side-on, reach up and across",
+   "Pull the elbow to the back pocket"
+  ],
+  "mistakes": [
+   "Twisting the torso"
+  ],
+  "swaps": [
+   "floor_seated_lat_pulldown",
+   "lat_pulldown_machine"
+  ],
+  "speedianceSetup": "One arm at the highest position, single handle, half-kneeling."
+ },
+ {
+  "id": "lat_pulldown_machine",
+  "name": "Lat pulldown",
+  "requires": [
+   [
+    "lat_pulldown_machine",
+    "cable_stack"
+   ]
+  ],
+  "muscles": {
+   "lats": 1,
+   "upper_back": 0.5,
+   "biceps": 0.5
+  },
+  "pattern": "vertical_pull",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Thighs locked under the pad",
+   "Pull the bar to the upper chest"
+  ],
+  "mistakes": [
+   "Pulling behind the neck",
+   "Swinging"
+  ],
+  "swaps": [
+   "floor_seated_lat_pulldown",
+   "pull_up",
+   "assisted_pull_up"
+  ]
+ },
+ {
+  "id": "pull_up",
+  "name": "Pull-up",
+  "requires": [
+   [
+    "pull_up_bar"
+   ]
+  ],
+  "muscles": {
+   "lats": 1,
+   "upper_back": 0.5,
+   "biceps": 0.5
+  },
+  "pattern": "vertical_pull",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Start from a dead hang",
+   "Chest towards the bar"
+  ],
+  "mistakes": [
+   "Kipping"
+  ],
+  "swaps": [
+   "assisted_pull_up",
+   "lat_pulldown_machine"
+  ]
+ },
+ {
+  "id": "assisted_pull_up",
+  "name": "Assisted pull-up",
+  "requires": [
+   [
+    "assisted_pullup",
+    "bands"
+   ]
+  ],
+  "muscles": {
+   "lats": 1,
+   "upper_back": 0.5,
+   "biceps": 0.5
+  },
+  "pattern": "vertical_pull",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Full hang to chin over bar",
+   "Less assistance over time"
+  ],
+  "mistakes": [
+   "Half reps"
+  ],
+  "swaps": [
+   "pull_up",
+   "lat_pulldown_machine"
+  ]
+ },
+ {
+  "id": "seated_cable_row",
+  "name": "Seated cable row",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "upper_back": 1,
+   "lats": 0.5,
+   "biceps": 0.5,
+   "rear_delts": 0.5
+  },
+  "pattern": "horizontal_pull",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Sit tall, slight knee bend",
+   "Pull elbows back, squeeze shoulder blades",
+   "Reach forward under control"
+  ],
+  "mistakes": [
+   "Rocking the torso"
+  ],
+  "swaps": [
+   "single_arm_cable_row",
+   "chest_supported_row",
+   "machine_row"
+  ],
+  "speedianceSetup": "Both arms at the lowest position, handles or barbell, sit on the floor or bench facing the machine."
+ },
+ {
+  "id": "single_arm_cable_row",
+  "name": "Single-arm cable row",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "upper_back": 1,
+   "lats": 0.5,
+   "biceps": 0.5
+  },
+  "pattern": "horizontal_pull",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": true,
+  "cues": [
+   "Staggered stance, brace",
+   "Elbow back past the ribs"
+  ],
+  "mistakes": [
+   "Rotating to finish the rep"
+  ],
+  "swaps": [
+   "seated_cable_row",
+   "db_row"
+  ],
+  "speedianceSetup": "One arm at mid height, single handle."
+ },
+ {
+  "id": "bent_over_barbell_row",
+  "name": "Bent-over barbell row",
+  "requires": [
+   [
+    "barbell",
+    "speediance_barbell"
+   ]
+  ],
+  "muscles": {
+   "upper_back": 1,
+   "lats": 0.5,
+   "biceps": 0.5,
+   "rear_delts": 0.5,
+   "lower_back": 0.5
+  },
+  "pattern": "horizontal_pull",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Hinge to about 45°, flat back",
+   "Row the bar to the lower ribs"
+  ],
+  "mistakes": [
+   "Standing up as you row"
+  ],
+  "swaps": [
+   "seated_cable_row",
+   "chest_supported_row"
+  ],
+  "speedianceSetup": "Speediance barbell with both arms at the lowest position."
+ },
+ {
+  "id": "db_row",
+  "name": "One-arm dumbbell row",
+  "requires": [
+   [
+    "dumbbells"
+   ],
+   [
+    "flat_bench",
+    "adjustable_bench"
+   ]
+  ],
+  "muscles": {
+   "upper_back": 1,
+   "lats": 0.5,
+   "biceps": 0.5
+  },
+  "pattern": "horizontal_pull",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": true,
+  "cues": [
+   "Hand and knee on the bench",
+   "Row to the hip"
+  ],
+  "mistakes": [
+   "Twisting"
+  ],
+  "swaps": [
+   "single_arm_cable_row",
+   "machine_row"
+  ]
+ },
+ {
+  "id": "chest_supported_row",
+  "name": "Chest-supported row",
+  "requires": [
+   [
+    "adjustable_bench"
+   ],
+   [
+    "dumbbells"
+   ]
+  ],
+  "muscles": {
+   "upper_back": 1,
+   "lats": 0.5,
+   "rear_delts": 0.5,
+   "biceps": 0.5
+  },
+  "pattern": "horizontal_pull",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Chest on the incline bench",
+   "Squeeze at the top"
+  ],
+  "mistakes": [
+   "Lifting the chest off the pad"
+  ],
+  "swaps": [
+   "machine_row",
+   "seated_cable_row"
+  ]
+ },
+ {
+  "id": "machine_row",
+  "name": "Machine row",
+  "requires": [
+   [
+    "seated_row_machine"
+   ]
+  ],
+  "muscles": {
+   "upper_back": 1,
+   "lats": 0.5,
+   "biceps": 0.5,
+   "rear_delts": 0.5
+  },
+  "pattern": "horizontal_pull",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Chest on the pad",
+   "Drive elbows back"
+  ],
+  "mistakes": [
+   "Using momentum"
+  ],
+  "swaps": [
+   "seated_cable_row",
+   "chest_supported_row"
+  ]
+ },
+ {
+  "id": "speediance_bench_press",
+  "name": "Speediance bench press",
+  "requires": [
+   [
+    "speediance_gym_monster"
+   ],
+   [
+    "speediance_barbell"
+   ],
+   [
+    "flat_bench",
+    "adjustable_bench"
+   ]
+  ],
+  "muscles": {
+   "chest": 1,
+   "triceps": 0.5,
+   "front_delts": 0.5
+  },
+  "pattern": "horizontal_push",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Shoulder blades back and down",
+   "Lower to mid-chest, press up and slightly back"
+  ],
+  "mistakes": [
+   "Flaring elbows to 90°",
+   "Bouncing"
+  ],
+  "swaps": [
+   "barbell_bench_press",
+   "db_bench_press",
+   "standing_cable_chest_press"
+  ],
+  "speedianceSetup": "Bench in the middle of the footboard, both arms at the lowest position with the barbell attached. Per-arm load on screen."
+ },
+ {
+  "id": "barbell_bench_press",
+  "name": "Barbell bench press",
+  "requires": [
+   [
+    "barbell"
+   ],
+   [
+    "rack"
+   ],
+   [
+    "flat_bench",
+    "adjustable_bench"
+   ]
+  ],
+  "muscles": {
+   "chest": 1,
+   "triceps": 0.5,
+   "front_delts": 0.5
+  },
+  "pattern": "horizontal_push",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Feet planted, slight arch",
+   "Touch the chest, press"
+  ],
+  "mistakes": [
+   "Bouncing off the chest"
+  ],
+  "swaps": [
+   "db_bench_press",
+   "machine_chest_press",
+   "smith_bench_press"
+  ]
+ },
+ {
+  "id": "db_bench_press",
+  "name": "Dumbbell bench press",
+  "requires": [
+   [
+    "dumbbells"
+   ],
+   [
+    "flat_bench",
+    "adjustable_bench"
+   ]
+  ],
+  "muscles": {
+   "chest": 1,
+   "triceps": 0.5,
+   "front_delts": 0.5
+  },
+  "pattern": "horizontal_push",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Dumbbells over the lower chest",
+   "Elbows about 45° from the body"
+  ],
+  "mistakes": [
+   "Clashing dumbbells at the top"
+  ],
+  "swaps": [
+   "barbell_bench_press",
+   "machine_chest_press"
+  ]
+ },
+ {
+  "id": "smith_bench_press",
+  "name": "Smith machine bench press",
+  "requires": [
+   [
+    "smith_machine"
+   ],
+   [
+    "flat_bench",
+    "adjustable_bench"
+   ]
+  ],
+  "muscles": {
+   "chest": 1,
+   "triceps": 0.5,
+   "front_delts": 0.5
+  },
+  "pattern": "horizontal_push",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Bar over mid-chest",
+   "Control the descent"
+  ],
+  "mistakes": [
+   "Bench in the wrong spot"
+  ],
+  "swaps": [
+   "barbell_bench_press",
+   "db_bench_press"
+  ]
+ },
+ {
+  "id": "machine_chest_press",
+  "name": "Machine chest press",
+  "requires": [
+   [
+    "chest_press_machine"
+   ]
+  ],
+  "muscles": {
+   "chest": 1,
+   "triceps": 0.5,
+   "front_delts": 0.5
+  },
+  "pattern": "horizontal_push",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Handles at mid-chest height",
+   "Shoulders down"
+  ],
+  "mistakes": [
+   "Shrugging"
+  ],
+  "swaps": [
+   "db_bench_press",
+   "standing_cable_chest_press"
+  ]
+ },
+ {
+  "id": "standing_cable_chest_press",
+  "name": "Standing cable chest press",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "chest": 1,
+   "triceps": 0.5,
+   "front_delts": 0.5
+  },
+  "pattern": "horizontal_push",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Staggered stance facing away",
+   "Press forward and slightly together"
+  ],
+  "mistakes": [
+   "Arching the back"
+  ],
+  "swaps": [
+   "speediance_bench_press",
+   "push_up"
+  ],
+  "speedianceSetup": "Both arms at chest height, one handle each, facing away from the machine."
+ },
+ {
+  "id": "incline_db_press",
+  "name": "Incline dumbbell press",
+  "requires": [
+   [
+    "dumbbells"
+   ],
+   [
+    "adjustable_bench"
+   ]
+  ],
+  "muscles": {
+   "chest": 1,
+   "front_delts": 0.5,
+   "triceps": 0.5
+  },
+  "pattern": "incline_push",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Bench at about 30°",
+   "Lower to the upper chest"
+  ],
+  "mistakes": [
+   "Bench too steep"
+  ],
+  "swaps": [
+   "db_bench_press",
+   "incline_push_up"
+  ]
+ },
+ {
+  "id": "push_up",
+  "name": "Push-up",
+  "requires": [],
+  "muscles": {
+   "chest": 1,
+   "triceps": 0.5,
+   "front_delts": 0.5
+  },
+  "pattern": "horizontal_push",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Body in one straight line",
+   "Chest to the floor"
+  ],
+  "mistakes": [
+   "Hips sagging"
+  ],
+  "swaps": [
+   "incline_push_up",
+   "standing_cable_chest_press"
+  ]
+ },
+ {
+  "id": "incline_push_up",
+  "name": "Incline push-up",
+  "requires": [],
+  "muscles": {
+   "chest": 1,
+   "triceps": 0.5,
+   "front_delts": 0.5
+  },
+  "pattern": "horizontal_push",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Hands on a bench or step",
+   "Lower the chest to the edge"
+  ],
+  "mistakes": [
+   "Flaring elbows"
+  ],
+  "swaps": [
+   "push_up"
+  ]
+ },
+ {
+  "id": "cable_fly",
+  "name": "Cable chest fly",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "chest": 1
+  },
+  "pattern": "chest_fly",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Slight elbow bend, hug a tree",
+   "Stretch under control"
+  ],
+  "mistakes": [
+   "Turning it into a press"
+  ],
+  "swaps": [
+   "pec_deck"
+  ],
+  "speedianceSetup": "Both arms at chest height, handles, step forward."
+ },
+ {
+  "id": "pec_deck",
+  "name": "Pec deck",
+  "requires": [
+   [
+    "pec_deck"
+   ]
+  ],
+  "muscles": {
+   "chest": 1
+  },
+  "pattern": "chest_fly",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Elbows slightly below shoulders",
+   "Squeeze in the middle"
+  ],
+  "mistakes": [
+   "Shoulders rolling forward"
+  ],
+  "swaps": [
+   "cable_fly"
+  ]
+ },
+ {
+  "id": "single_arm_cable_lateral_raise",
+  "name": "Single-arm cable lateral raise",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "side_delts": 1
+  },
+  "pattern": "lateral_raise",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": true,
+  "cues": [
+   "Cable behind the body, slight lean away",
+   "Raise out to the side to shoulder height"
+  ],
+  "mistakes": [
+   "Shrugging",
+   "Swinging"
+  ],
+  "swaps": [
+   "db_lateral_raise",
+   "machine_lateral_raise"
+  ],
+  "repRange": [
+   12,
+   15
+  ],
+  "speedianceSetup": "One arm at the lowest position, single handle, stand side-on."
+ },
+ {
+  "id": "db_lateral_raise",
+  "name": "Dumbbell lateral raise",
+  "requires": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "muscles": {
+   "side_delts": 1
+  },
+  "pattern": "lateral_raise",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Lead with the elbows",
+   "Stop at shoulder height"
+  ],
+  "mistakes": [
+   "Using momentum"
+  ],
+  "swaps": [
+   "single_arm_cable_lateral_raise",
+   "machine_lateral_raise"
+  ],
+  "repRange": [
+   12,
+   15
+  ]
+ },
+ {
+  "id": "machine_lateral_raise",
+  "name": "Machine lateral raise",
+  "requires": [
+   [
+    "lateral_raise_machine"
+   ]
+  ],
+  "muscles": {
+   "side_delts": 1
+  },
+  "pattern": "lateral_raise",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Pads on the outside of the elbows",
+   "Smooth tempo"
+  ],
+  "mistakes": [
+   "Shrugging"
+  ],
+  "swaps": [
+   "db_lateral_raise",
+   "single_arm_cable_lateral_raise"
+  ],
+  "repRange": [
+   12,
+   15
+  ]
+ },
+ {
+  "id": "half_kneeling_cable_shoulder_press",
+  "name": "Half-kneeling cable shoulder press",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "front_delts": 1,
+   "triceps": 0.5,
+   "side_delts": 0.5
+  },
+  "pattern": "vertical_push",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": true,
+  "cues": [
+   "Kneel, squeeze the glute of the down knee",
+   "Press up and slightly forward"
+  ],
+  "mistakes": [
+   "Arching the lower back"
+  ],
+  "swaps": [
+   "db_shoulder_press",
+   "barbell_overhead_press",
+   "machine_shoulder_press"
+  ],
+  "speedianceSetup": "One arm at the lowest position, single handle, half-kneeling facing away."
+ },
+ {
+  "id": "barbell_overhead_press",
+  "name": "Barbell overhead press",
+  "requires": [
+   [
+    "barbell",
+    "speediance_barbell"
+   ]
+  ],
+  "muscles": {
+   "front_delts": 1,
+   "triceps": 0.5,
+   "side_delts": 0.5
+  },
+  "pattern": "vertical_push",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Glutes and abs tight",
+   "Bar path close to the face"
+  ],
+  "mistakes": [
+   "Leaning back"
+  ],
+  "swaps": [
+   "db_shoulder_press",
+   "machine_shoulder_press"
+  ],
+  "speedianceSetup": "Speediance barbell with both arms at the lowest position."
+ },
+ {
+  "id": "db_shoulder_press",
+  "name": "Seated dumbbell shoulder press",
+  "requires": [
+   [
+    "dumbbells"
+   ],
+   [
+    "adjustable_bench"
+   ]
+  ],
+  "muscles": {
+   "front_delts": 1,
+   "triceps": 0.5,
+   "side_delts": 0.5
+  },
+  "pattern": "vertical_push",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Back on the pad",
+   "Press to just short of lockout"
+  ],
+  "mistakes": [
+   "Arching off the bench"
+  ],
+  "swaps": [
+   "barbell_overhead_press",
+   "machine_shoulder_press"
+  ]
+ },
+ {
+  "id": "machine_shoulder_press",
+  "name": "Machine shoulder press",
+  "requires": [
+   [
+    "shoulder_press_machine"
+   ]
+  ],
+  "muscles": {
+   "front_delts": 1,
+   "triceps": 0.5,
+   "side_delts": 0.5
+  },
+  "pattern": "vertical_push",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Handles at shoulder height",
+   "Smooth press"
+  ],
+  "mistakes": [
+   "Shrugging"
+  ],
+  "swaps": [
+   "db_shoulder_press"
+  ]
+ },
+ {
+  "id": "face_pull",
+  "name": "Face pull",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "rear_delts": 1,
+   "upper_back": 0.5
+  },
+  "pattern": "rear_delt",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Rope at face height, thumbs back",
+   "Pull to the eyes, elbows high"
+  ],
+  "mistakes": [
+   "Leaning back"
+  ],
+  "swaps": [
+   "reverse_pec_deck",
+   "band_pull_apart"
+  ],
+  "repRange": [
+   12,
+   15
+  ],
+  "speedianceSetup": "Both arms at face height with the rope, or one arm with the rope."
+ },
+ {
+  "id": "reverse_pec_deck",
+  "name": "Reverse pec deck",
+  "requires": [
+   [
+    "pec_deck"
+   ]
+  ],
+  "muscles": {
+   "rear_delts": 1,
+   "upper_back": 0.5
+  },
+  "pattern": "rear_delt",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Arms long, sweep back",
+   "Pause at the back"
+  ],
+  "mistakes": [
+   "Shrugging"
+  ],
+  "swaps": [
+   "face_pull"
+  ],
+  "repRange": [
+   12,
+   15
+  ]
+ },
+ {
+  "id": "band_pull_apart",
+  "name": "Band pull-apart",
+  "requires": [
+   [
+    "bands"
+   ]
+  ],
+  "muscles": {
+   "rear_delts": 1,
+   "upper_back": 0.5
+  },
+  "pattern": "rear_delt",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Arms straight at chest height",
+   "Pull the band to the chest"
+  ],
+  "mistakes": [
+   "Bending elbows"
+  ],
+  "swaps": [
+   "face_pull"
+  ],
+  "repRange": [
+   12,
+   20
+  ]
+ },
+ {
+  "id": "cable_curl",
+  "name": "Cable curl",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "biceps": 1
+  },
+  "pattern": "elbow_flexion",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Elbows pinned at the sides",
+   "Squeeze at the top, slow down"
+  ],
+  "mistakes": [
+   "Swinging the body"
+  ],
+  "swaps": [
+   "db_curl",
+   "ez_bar_curl"
+  ],
+  "speedianceSetup": "Both arms at the lowest position with handles or the barbell."
+ },
+ {
+  "id": "db_curl",
+  "name": "Dumbbell curl",
+  "requires": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "muscles": {
+   "biceps": 1
+  },
+  "pattern": "elbow_flexion",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Palms up, elbows still",
+   "Full stretch"
+  ],
+  "mistakes": [
+   "Swinging"
+  ],
+  "swaps": [
+   "cable_curl",
+   "hammer_curl"
+  ]
+ },
+ {
+  "id": "hammer_curl",
+  "name": "Hammer curl",
+  "requires": [
+   [
+    "dumbbells"
+   ]
+  ],
+  "muscles": {
+   "biceps": 1,
+   "forearms": 0.5
+  },
+  "pattern": "elbow_flexion",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Thumbs up",
+   "Elbows still"
+  ],
+  "mistakes": [
+   "Swinging"
+  ],
+  "swaps": [
+   "db_curl",
+   "cable_curl"
+  ]
+ },
+ {
+  "id": "ez_bar_curl",
+  "name": "EZ-bar curl",
+  "requires": [
+   [
+    "ez_bar",
+    "barbell"
+   ]
+  ],
+  "muscles": {
+   "biceps": 1
+  },
+  "pattern": "elbow_flexion",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Elbows at the sides",
+   "Control the lowering"
+  ],
+  "mistakes": [
+   "Leaning back"
+  ],
+  "swaps": [
+   "cable_curl",
+   "db_curl"
+  ]
+ },
+ {
+  "id": "rope_pushdown",
+  "name": "Rope pushdown",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "triceps": 1
+  },
+  "pattern": "elbow_extension",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Elbows pinned, spread the rope at the bottom",
+   "Slow return"
+  ],
+  "mistakes": [
+   "Elbows drifting forward"
+  ],
+  "swaps": [
+   "overhead_cable_extension",
+   "db_skull_crusher"
+  ],
+  "speedianceSetup": "Both arms (or one) at the highest position with the tricep rope."
+ },
+ {
+  "id": "overhead_cable_extension",
+  "name": "Overhead cable triceps extension",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "triceps": 1
+  },
+  "pattern": "elbow_extension",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Face away, elbows by the ears",
+   "Full stretch behind the head"
+  ],
+  "mistakes": [
+   "Flaring elbows"
+  ],
+  "swaps": [
+   "rope_pushdown",
+   "db_skull_crusher"
+  ],
+  "speedianceSetup": "One or both arms at the lowest position with the rope, facing away."
+ },
+ {
+  "id": "db_skull_crusher",
+  "name": "Dumbbell skull crusher",
+  "requires": [
+   [
+    "dumbbells"
+   ],
+   [
+    "flat_bench",
+    "adjustable_bench"
+   ]
+  ],
+  "muscles": {
+   "triceps": 1
+  },
+  "pattern": "elbow_extension",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Elbows pointed up",
+   "Lower beside the head"
+  ],
+  "mistakes": [
+   "Elbows flaring"
+  ],
+  "swaps": [
+   "rope_pushdown"
+  ]
+ },
+ {
+  "id": "dips",
+  "name": "Dips",
+  "requires": [
+   [
+    "dip_station"
+   ]
+  ],
+  "muscles": {
+   "chest": 0.5,
+   "triceps": 1,
+   "front_delts": 0.5
+  },
+  "pattern": "vertical_push_down",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Slight forward lean",
+   "Shoulders down"
+  ],
+  "mistakes": [
+   "Going too deep for your shoulders"
+  ],
+  "swaps": [
+   "machine_chest_press",
+   "rope_pushdown"
+  ]
+ },
+ {
+  "id": "pallof_press",
+  "name": "Pallof press",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster",
+    "bands"
+   ]
+  ],
+  "muscles": {
+   "obliques": 1,
+   "abs": 0.5
+  },
+  "pattern": "core_anti_rotation",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": true,
+  "cues": [
+   "Stand side-on, handle at the chest",
+   "Press out and hold, don't rotate"
+  ],
+  "mistakes": [
+   "Twisting toward the machine"
+  ],
+  "swaps": [
+   "side_plank",
+   "dead_bug"
+  ],
+  "repRange": [
+   10,
+   12
+  ],
+  "speedianceSetup": "One arm at chest height, single handle, stand side-on."
+ },
+ {
+  "id": "dead_bug",
+  "name": "Dead bug",
+  "requires": [],
+  "muscles": {
+   "abs": 1
+  },
+  "pattern": "core_anti_extension",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": true,
+  "cues": [
+   "Lower back pressed to the floor",
+   "Opposite arm and leg reach slowly"
+  ],
+  "mistakes": [
+   "Lower back lifting"
+  ],
+  "swaps": [
+   "plank",
+   "pallof_press"
+  ],
+  "repRange": [
+   6,
+   10
+  ]
+ },
+ {
+  "id": "plank",
+  "name": "Plank",
+  "requires": [],
+  "muscles": {
+   "abs": 1
+  },
+  "pattern": "core_anti_extension",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Squeeze glutes, ribs down",
+   "Straight line"
+  ],
+  "mistakes": [
+   "Hips sagging"
+  ],
+  "swaps": [
+   "dead_bug"
+  ],
+  "repRange": [
+   20,
+   40
+  ]
+ },
+ {
+  "id": "side_plank",
+  "name": "Side plank",
+  "requires": [],
+  "muscles": {
+   "obliques": 1
+  },
+  "pattern": "core_lateral",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": true,
+  "cues": [
+   "Elbow under the shoulder",
+   "Hips high"
+  ],
+  "mistakes": [
+   "Hips dropping"
+  ],
+  "swaps": [
+   "pallof_press"
+  ],
+  "repRange": [
+   20,
+   40
+  ]
+ },
+ {
+  "id": "kneeling_cable_crunch",
+  "name": "Kneeling cable crunch",
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "abs": 1
+  },
+  "pattern": "core_flexion",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Rope by the head, hips still",
+   "Curl the ribs to the pelvis"
+  ],
+  "mistakes": [
+   "Sitting back onto the heels"
+  ],
+  "swaps": [
+   "dead_bug",
+   "hanging_knee_raise"
+  ],
+  "repRange": [
+   10,
+   15
+  ],
+  "speedianceSetup": "Both arms (or one) at the highest position with the rope, kneel facing the machine."
+ },
+ {
+  "id": "hanging_knee_raise",
+  "name": "Hanging knee raise",
+  "requires": [
+   [
+    "pull_up_bar",
+    "dip_station"
+   ]
+  ],
+  "muscles": {
+   "abs": 1
+  },
+  "pattern": "core_flexion",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Curl the pelvis up",
+   "No swinging"
+  ],
+  "mistakes": [
+   "Swinging"
+  ],
+  "swaps": [
+   "kneeling_cable_crunch"
+  ],
+  "repRange": [
+   8,
+   15
+  ]
+ },
+ {
+  "id": "back_extension",
+  "name": "45° back extension",
+  "requires": [
+   [
+    "back_extension_bench"
+   ]
+  ],
+  "muscles": {
+   "lower_back": 1,
+   "glutes": 0.5,
+   "hamstrings": 0.5
+  },
+  "pattern": "hinge",
+  "compound": false,
+  "neverToFailure": true,
+  "perSide": false,
+  "cues": [
+   "Hinge at the hips",
+   "Stop at a straight line"
+  ],
+  "mistakes": [
+   "Overextending"
+  ],
+  "swaps": [
+   "barbell_rdl"
+  ],
+  "repRange": [
+   10,
+   15
+  ]
+ }
+]
