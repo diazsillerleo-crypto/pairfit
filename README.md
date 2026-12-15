@@ -37,8 +37,9 @@ You need free accounts on **GitHub**, **Supabase** and **Vercel**. Nothing here 
    npm install
    npx supabase login                       # opens the browser once
    npx supabase link --project-ref <ref>    # <ref> is the xxxx in your project URL
-   npx supabase db push                     # applies everything in supabase/migrations
+   npx supabase db push --remote            # applies everything in supabase/migrations
    ```
+   Keep `--remote`: without it the CLI targets a local Docker database and fails with `ECONNREFUSED 127.0.0.1:54322`. It asks for the database password from step 1.
    No terminal? Open **SQL Editor** in Supabase and run each file in `supabase/migrations/` in name order.
 
 ### 2. Set the environment variables
