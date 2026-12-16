@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { LogOut } from "lucide-react";
+import Link from "next/link";
+import { LogOut, Pencil } from "lucide-react";
 import { Card, CardText, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
@@ -29,6 +30,12 @@ export default async function SettingsPage() {
       <Card>
         <CardTitle className="mb-1">{t("settings.account")}</CardTitle>
         <CardText className="mb-4">{t("settings.signedInAs", { email: user?.email ?? "" })}</CardText>
+        <Button asChild variant="secondary" block className="mb-3">
+          <Link href="/onboarding?step=1&return=/settings">
+            <Pencil aria-hidden className="h-5 w-5" />
+            {t("plan.editProfile")}
+          </Link>
+        </Button>
         <form action={signOut}>
           <Button type="submit" variant="outline" block>
             <LogOut aria-hidden className="h-5 w-5" />

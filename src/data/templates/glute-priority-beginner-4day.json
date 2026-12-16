@@ -1,0 +1,58 @@
+{
+  "id": "glute_priority_beginner_4day_speediance",
+  "name": "Glute-priority beginner, 4-day upper/lower (Speediance)",
+  "experience": "lt1",
+  "priorityMuscles": ["glutes"],
+  "sessions": [
+    {
+      "name": "Lower A",
+      "weekday": 1,
+      "exercises": [
+        { "exerciseId": "cable_goblet_squat", "sets": [2, 3, 3, 3], "repMin": 8, "repMax": 12 },
+        { "exerciseId": "barbell_hip_thrust", "sets": [2, 2, 3, 4], "repMin": 8, "repMax": 12 },
+        { "exerciseId": "reclined_cable_leg_extension", "sets": [2, 2, 2, 3], "repMin": 10, "repMax": 15 },
+        { "exerciseId": "seated_cable_leg_curl", "sets": [2, 2, 2, 3], "repMin": 10, "repMax": 15 },
+        { "exerciseId": "standing_calf_raise", "sets": [2, 2, 3, 3], "repMin": 10, "repMax": 15 },
+        { "exerciseId": "pallof_press", "sets": [2, 2, 2, 2], "repMin": 10, "repMax": 12 }
+      ]
+    },
+    {
+      "name": "Upper A",
+      "weekday": 2,
+      "exercises": [
+        { "exerciseId": "floor_seated_lat_pulldown", "sets": [2, 3, 3, 3], "repMin": 8, "repMax": 12 },
+        { "exerciseId": "seated_cable_row", "sets": [2, 3, 3, 3], "repMin": 8, "repMax": 12 },
+        { "exerciseId": "speediance_bench_press", "sets": [2, 2, 3, 3], "repMin": 8, "repMax": 12 },
+        { "exerciseId": "single_arm_cable_lateral_raise", "sets": [2, 2, 3, 3], "repMin": 12, "repMax": 15 },
+        { "exerciseId": "cable_hip_abduction", "sets": [2, 2, 2, 3], "repMin": 12, "repMax": 15 },
+        { "exerciseId": "cable_kickback", "sets": [2, 2, 2, 2], "repMin": 12, "repMax": 15 },
+        { "exerciseId": "dead_bug", "sets": [2, 2, 2, 2], "repMin": 6, "repMax": 10 }
+      ]
+    },
+    {
+      "name": "Lower B",
+      "weekday": 4,
+      "exercises": [
+        { "exerciseId": "barbell_rdl", "sets": [2, 3, 3, 3], "repMin": 8, "repMax": 12 },
+        { "exerciseId": "bulgarian_split_squat", "sets": [2, 3, 3, 3], "repMin": 8, "repMax": 12 },
+        { "exerciseId": "seated_cable_leg_curl", "sets": [2, 2, 3, 3], "repMin": 10, "repMax": 15 },
+        { "exerciseId": "reclined_cable_leg_extension", "sets": [2, 2, 2, 2], "repMin": 12, "repMax": 15 },
+        { "exerciseId": "standing_calf_raise", "sets": [2, 2, 3, 3], "repMin": 10, "repMax": 15 },
+        { "exerciseId": "side_plank", "sets": [2, 2, 2, 2], "repMin": 20, "repMax": 40 }
+      ]
+    },
+    {
+      "name": "Upper B",
+      "weekday": 5,
+      "exercises": [
+        { "exerciseId": "half_kneeling_single_arm_pulldown", "sets": [2, 2, 3, 3], "repMin": 10, "repMax": 12 },
+        { "exerciseId": "single_arm_cable_row", "sets": [2, 2, 2, 2], "repMin": 10, "repMax": 12 },
+        { "exerciseId": "half_kneeling_cable_shoulder_press", "sets": [2, 2, 2, 2], "repMin": 8, "repMax": 12 },
+        { "exerciseId": "single_arm_cable_lateral_raise", "sets": [2, 2, 3, 3], "repMin": 12, "repMax": 15 },
+        { "exerciseId": "face_pull", "sets": [2, 2, 2, 2], "repMin": 12, "repMax": 15 },
+        { "exerciseId": "cable_hip_abduction", "sets": [2, 2, 2, 3], "repMin": 12, "repMax": 15 },
+        { "exerciseId": "kneeling_cable_crunch", "sets": [2, 2, 2, 2], "repMin": 10, "repMax": 15 }
+      ]
+    }
+  ]
+}
