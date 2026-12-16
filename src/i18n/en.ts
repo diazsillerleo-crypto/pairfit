@@ -278,6 +278,11 @@ export const en = {
     previewNote: "Exercises are picked in a later milestone. This is the structure the rules engine chose.",
     editProfile: "Edit profile",
   },
+  dbUpdate: {
+    title: "One more step: update the database",
+    body: "The app was updated, but your Supabase database doesn't have the new tables yet. On your computer, open Terminal in the pairfit folder and run:",
+    after: "Type Y if it asks. When it says it's finished, close PairFit and open it again.",
+  },
   install: {
     title: "Install PairFit on your iPhone",
     intro: "PairFit works best as a Home Screen app. Notifications only work when you open it from the icon.",
