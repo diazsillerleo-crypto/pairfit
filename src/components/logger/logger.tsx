@@ -29,6 +29,7 @@ import {
 import type { Pack, PackExercise, PackItem } from "@/lib/pack-types";
 import { cn } from "@/lib/utils";
 import { t } from "@/i18n";
+import { ADDED_WEIGHT } from "@/engine/loadspec";
 import { LoadInput } from "./load-input";
 import { RestTimer, unlockAudio } from "./rest-timer";
 import { ExerciseSheet } from "./exercise-sheet";
@@ -226,11 +227,13 @@ function ActiveWorkout({
   };
 
   const loadLabel =
-    ex.load?.loadMode === "per_arm"
-      ? t("log.loadPerArm")
-      : ex.load?.loadMode === "per_dumbbell"
-        ? t("log.loadPerDumbbell")
-        : t("log.load");
+    ex.load && ADDED_WEIGHT.has(ex.load.equipmentId)
+      ? t("log.loadAdded")
+      : ex.load?.loadMode === "per_arm"
+        ? t("log.loadPerArm")
+        : ex.load?.loadMode === "per_dumbbell"
+          ? t("log.loadPerDumbbell")
+          : t("log.load");
   const rirText =
     sug.rir.min === sug.rir.max
       ? String(sug.rir.min)
@@ -330,7 +333,7 @@ function ActiveWorkout({
             </p>
           ) : (
             <p className="text-sm text-muted-foreground">
-              {t("log.firstTime", { rir: sug.rir.max })}
+              {item.startLoad !== null && ex.id === item.exerciseId ? t("log.fromRoutine") : t("log.firstTime", { rir: sug.rir.max })}
             </p>
           )}
           {sug.load !== null && (

@@ -29,6 +29,9 @@ export const CUSTOM_DEFAULT: ExerciseLoad = { unit: "kg", loadMode: "total", min
  * bodyweight work (reps only). Uses the first owned, loaded item that meets a
  * requirement, with the person's own min/step/max over the catalogue defaults.
  */
+/** Equipment whose load is added to your body weight (log only the added weight). */
+export const ADDED_WEIGHT = new Set(["dip_belt"]);
+
 export function loadSpecFor(ex: Pick<Exercise, "requires" | "id">, owned: OwnedEquipment[]): ExerciseLoad | null {
   const byId = new Map(owned.map((o) => [o.equipmentId, o]));
   for (const group of ex.requires) {
@@ -48,6 +51,15 @@ export function loadSpecFor(ex: Pick<Exercise, "requires" | "id">, owned: OwnedE
         step,
         max: mine.maxLoad ?? d.max,
       };
+    }
+  }
+  // You do this exercise but didn't tick its loaded equipment (e.g. a dip belt): use the catalogue defaults.
+  for (const group of ex.requires) {
+    for (const id of group) {
+      const def = DEF_BY_ID.get(id);
+      if (!def?.loaded || !def.defaults || id.startsWith("speediance_")) continue;
+      const d = def.defaults;
+      return { equipmentId: id, unit: d.unit, loadMode: d.loadMode, min: d.min, step: d.step, max: d.max };
     }
   }
   // Your own exercises are almost always a machine or free weight: log a load (0 is fine).

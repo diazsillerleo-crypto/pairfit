@@ -48,6 +48,18 @@ describe("load spec", () => {
     expect(spec).toMatchObject({ unit: "kg", min: 2.5, step: 2.5 });
     expect(loadSpecFor(lookup("plank"), [])).toBeNull();
   });
+  it("weighted dips and pull-ups log the added weight in kg, even if the belt wasn't ticked", () => {
+    for (const id of ["weighted_chest_dip", "weighted_pull_up"]) {
+      expect(loadSpecFor(lookup(id), [])).toMatchObject({ equipmentId: "dip_belt", unit: "kg", min: 0, step: 2.5 });
+    }
+    expect(loadSpecFor(lookup("chest_dip"), [])).toBeNull(); // body weight only
+  });
+  it("chest dips count as chest work, triceps dips as triceps work", () => {
+    expect(lookup("chest_dip").muscles).toMatchObject({ chest: 1, triceps: 0.5, front_delts: 0.5 });
+    expect(lookup("weighted_chest_dip").muscles.chest).toBe(1);
+    expect(lookup("dips").muscles).toMatchObject({ triceps: 1, chest: 0.5 });
+    expect(lookup("weighted_pull_up").muscles).toMatchObject({ lats: 1, upper_back: 0.5, biceps: 0.5 });
+  });
   it("custom exercises get a kg load from 0 in 2.5 steps", () => {
     expect(loadSpecFor({ id: "custom:x", requires: [["belt_squat"]] }, [])).toMatchObject({ unit: "kg", min: 0, step: 2.5 });
     expect(loadSpecFor({ id: "custom:y", requires: [] }, [])).toMatchObject({ unit: "kg" });

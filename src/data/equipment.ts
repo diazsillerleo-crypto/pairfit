@@ -67,6 +67,8 @@ export const EQUIPMENT: EquipmentDef[] = [
   { id: "adjustable_bench", name: "Adjustable bench", group: "benches_racks", loaded: false, setups: ALL },
   { id: "rack", name: "Squat rack", group: "benches_racks", loaded: false, setups: ALL },
   { id: "pull_up_bar", name: "Pull-up bar", group: "benches_racks", loaded: false, setups: ALL },
+  // Added weight for dips and pull-ups (the load you log is what hangs from the belt).
+  { id: "dip_belt", name: "Dip belt or weight vest", group: "small", loaded: true, defaults: { unit: "kg", loadMode: "total", min: 0, step: 2.5 }, setups: ALL },
   { id: "bands", name: "Resistance bands", group: "small", loaded: false, setups: HOME },
   { id: "step", name: "Step / box", group: "small", loaded: false, setups: HOME },
 ];

@@ -1085,8 +1085,44 @@
    "Kipping"
   ],
   "swaps": [
+   "weighted_pull_up",
    "assisted_pull_up",
    "lat_pulldown_machine"
+  ]
+ },
+ {
+  "id": "weighted_pull_up",
+  "name": "Weighted pull-up",
+  "requires": [
+   [
+    "pull_up_bar"
+   ],
+   [
+    "dip_belt"
+   ]
+  ],
+  "muscles": {
+   "lats": 1,
+   "upper_back": 0.5,
+   "biceps": 0.5
+  },
+  "pattern": "vertical_pull",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Start from a dead hang",
+   "Pull your chest towards the bar",
+   "Keep the weight still, no swinging"
+  ],
+  "mistakes": [
+   "Kipping",
+   "Half reps at the bottom"
+  ],
+  "swaps": [
+   "pull_up",
+   "lat_pulldown_machine",
+   "assisted_pull_up"
   ]
  },
  {
@@ -2167,7 +2203,7 @@
  },
  {
   "id": "dips",
-  "name": "Dips",
+  "name": "Triceps dip (upright)",
   "requires": [
    [
     "dip_station"
@@ -2183,15 +2219,84 @@
   "neverToFailure": false,
   "perSide": false,
   "cues": [
-   "Slight forward lean",
-   "Shoulders down"
+   "Stay upright, elbows close to your sides",
+   "Shoulders down, lower until elbows reach about 90°"
   ],
   "mistakes": [
    "Going too deep for your shoulders"
   ],
   "swaps": [
-   "machine_chest_press",
-   "rope_pushdown"
+   "chest_dip",
+   "rope_pushdown",
+   "machine_chest_press"
+  ]
+ },
+ {
+  "id": "chest_dip",
+  "name": "Chest dip (lean forward)",
+  "requires": [
+   [
+    "dip_station"
+   ]
+  ],
+  "muscles": {
+   "chest": 1,
+   "triceps": 0.5,
+   "front_delts": 0.5
+  },
+  "pattern": "dip",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Lean your torso forward, elbows flare slightly",
+   "Lower until you feel a stretch across the chest",
+   "Press up and slightly forward"
+  ],
+  "mistakes": [
+   "Staying fully upright (shifts the work to the triceps)",
+   "Dropping too deep for your shoulders"
+  ],
+  "swaps": [
+   "weighted_chest_dip",
+   "dips",
+   "machine_chest_press"
+  ]
+ },
+ {
+  "id": "weighted_chest_dip",
+  "name": "Weighted chest dip (lean forward)",
+  "requires": [
+   [
+    "dip_station"
+   ],
+   [
+    "dip_belt"
+   ]
+  ],
+  "muscles": {
+   "chest": 1,
+   "triceps": 0.5,
+   "front_delts": 0.5
+  },
+  "pattern": "dip",
+  "compound": true,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Weight hangs from a belt between your legs",
+   "Lean forward, elbows flare slightly",
+   "Lower until you feel a stretch across the chest"
+  ],
+  "mistakes": [
+   "Swinging the weight",
+   "Staying fully upright (shifts the work to the triceps)",
+   "Dropping too deep for your shoulders"
+  ],
+  "swaps": [
+   "chest_dip",
+   "barbell_bench_press",
+   "machine_chest_press"
   ]
  },
  {
