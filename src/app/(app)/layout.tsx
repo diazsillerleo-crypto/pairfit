@@ -1,13 +1,14 @@
 import { redirect } from "next/navigation";
 import { TabBar } from "@/components/tab-bar";
 import { InstallBanner } from "@/components/install-banner";
-import { createClient } from "@/lib/supabase/server";
+import { DbUpdateNeeded } from "@/components/db-update-needed";
+import { onboardingState } from "@/lib/schema-check";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   // New accounts go through onboarding before seeing the tabs.
-  const supabase = await createClient();
-  const { data } = await supabase.from("profiles").select("onboarded_at").maybeSingle();
-  if (data && !data.onboarded_at) redirect("/onboarding");
+  const state = await onboardingState();
+  if (state === "outdated") return <DbUpdateNeeded />;
+  if (state === "needs_onboarding") redirect("/onboarding");
 
   return (
     <>

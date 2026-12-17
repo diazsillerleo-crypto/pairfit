@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { loadUserData } from "@/lib/profile";
+import { DbUpdateNeeded } from "@/components/db-update-needed";
+import { onboardingState } from "@/lib/schema-check";
 import { OnboardingFlow } from "./onboarding-flow";
 import { TOTAL_STEPS } from "./steps-count";
 
 export const metadata: Metadata = { title: "Set up" };
 
 export default async function OnboardingPage({ searchParams }: PageProps<"/onboarding">) {
+  if ((await onboardingState()) === "outdated") return <DbUpdateNeeded />;
   const data = await loadUserData();
   if (!data) redirect("/login");
   const sp = await searchParams;
