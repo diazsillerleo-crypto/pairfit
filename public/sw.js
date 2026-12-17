@@ -1,6 +1,6 @@
 /* PairFit service worker: app-shell caching + push.
  * Plain JS on purpose (no build plugin). Bump VERSION to force an update. */
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL_CACHE = `pf-shell-${VERSION}`;
 const STATIC_CACHE = `pf-static-${VERSION}`;
 const PRECACHE = ["/offline", "/install", "/icons/icon-192.png", "/apple-touch-icon.png"];
@@ -58,12 +58,49 @@ self.addEventListener("fetch", (event) => {
           return res;
         } catch {
           const cache = await caches.open(SHELL_CACHE);
-          return (await cache.match(req)) || (await cache.match("/offline")) || Response.error();
+          return (
+            (await cache.match(req)) ||
+            (await cache.match(req, { ignoreSearch: true })) ||
+            (await cache.match("/offline")) ||
+            Response.error()
+          );
         }
       })(),
     );
   }
 });
+
+/* ---------- Offline logger ----------
+ * The Today page asks us to keep a copy of the logger page and every script it
+ * needs, so a workout can be started with no signal. */
+self.addEventListener("message", (event) => {
+  const msg = event.data || {};
+  if (msg.type !== "warm" || !Array.isArray(msg.urls)) return;
+  event.waitUntil(warm(msg.urls.filter((u) => typeof u === "string" && u.startsWith("/"))));
+});
+
+async function warm(urls) {
+  const shell = await caches.open(SHELL_CACHE);
+  const statics = await caches.open(STATIC_CACHE);
+  for (const url of urls) {
+    try {
+      const res = await fetch(url, { credentials: "same-origin" });
+      if (!res.ok || res.redirected) continue;
+      const html = await res.clone().text();
+      await shell.put(url, res);
+      const assets = new Set(html.match(/\/_next\/static\/[^"'\s)]+/g) || []);
+      await Promise.all(
+        [...assets].map(async (a) => {
+          if (await statics.match(a)) return;
+          const r = await fetch(a);
+          if (r.ok) await statics.put(a, r);
+        }),
+      );
+    } catch {
+      // Offline or failed: try again next time Today is opened.
+    }
+  }
+}
 
 /* ---------- Push (wired up in milestone 5) ---------- */
 

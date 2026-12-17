@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Pencil } from "lucide-react";
-import { Card, CardText } from "@/components/ui/card";
+import { Card, CardText, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
 import { NutritionCard } from "@/components/coach/nutrition-card";
 import { SplitCard } from "@/components/coach/split-card";
 import { RoutineAuditCard } from "@/components/coach/routine-audit-card";
 import { loadUserData } from "@/lib/profile";
+import { loadActivePlan, lookupFor } from "@/lib/plan";
+import { blockWeek, localDate } from "@/engine/calendar";
+import { phaseForWeek } from "@/engine/phases";
 import { splitFor, targetsFor } from "@/lib/coach";
 import { t } from "@/i18n";
 
@@ -19,13 +22,45 @@ export default async function PlanPage() {
   if (!data) redirect("/login");
   const split = splitFor(data.profile);
   const targets = targetsFor(data.profile, data.weightKg);
+  const plan = await loadActivePlan();
+  const lookup = lookupFor(data);
+  const week = plan ? blockWeek(plan.blockStart, localDate(new Date(), data.profile.timezone)) : 1;
+  const phase = phaseForWeek(week);
   return (
     <>
       <PageHeader title={t("plan.title")} />
       <Card className="animate-fade-up">
-        <CardText>{t("plan.previewNote")}</CardText>
+        <CardText>
+          {plan
+            ? t("plan.starterNote", { basis: plan.basis === "routine" ? t("plan.basisRoutine") : t("plan.basisTemplate") })
+            : t("plan.previewNote")}
+        </CardText>
       </Card>
-      {split && <SplitCard split={split} />}
+      {plan ? (
+        <>
+          <p className="text-sm font-medium text-muted-foreground">{t("today.week", { week })}</p>
+          {plan.sessions.map((s) => (
+            <Card key={s.id} className="flex flex-col gap-2">
+              <div className="flex items-baseline justify-between">
+                <CardTitle>{s.name}</CardTitle>
+                <span className="text-sm text-muted-foreground">{t(`weekdays.short.${s.weekday}` as never)}</span>
+              </div>
+              <ul className="flex flex-col gap-1 text-sm">
+                {s.exercises.map((e) => (
+                  <li key={e.id} className="flex justify-between gap-2">
+                    <span>{lookup(e.exerciseId)?.name ?? e.exerciseId}</span>
+                    <span className="num text-muted-foreground">
+                      {t("plan.setsReps", { sets: e.setsByPhase[phase], repMin: e.repMin, repMax: e.repMax })}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Card>
+          ))}
+        </>
+      ) : (
+        split && <SplitCard split={split} />
+      )}
       {data.routine && data.profile.experience && (
         <RoutineAuditCard
           routine={data.routine}

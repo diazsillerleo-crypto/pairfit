@@ -17,6 +17,7 @@ import { StepShell } from "../step-shell";
 import { createCustomExercise, saveRoutine } from "../actions";
 import { useSave, type StepProps } from "../use-save";
 import { NumberInput } from "./setup";
+import { ADDED_WEIGHT } from "@/engine/loadspec";
 
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
 
@@ -127,7 +128,7 @@ export function RoutineStep({ initial, onBack, onDone, ctx }: StepProps<RoutineI
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
-                    <Field label={t("onboarding.routine.currentLoad")}>
+                    <Field label={def?.requires.some((g) => g.some((id) => ADDED_WEIGHT.has(id))) ? t("onboarding.routine.addedLoad") : t("onboarding.routine.currentLoad")}>
                       <NumberInput value={ex.load} onChange={(load) => updateEx(di, ei, { load })} />
                     </Field>
                     <Field label={t("onboarding.routine.usualRir")}>

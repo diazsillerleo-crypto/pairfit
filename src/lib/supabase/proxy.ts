@@ -31,6 +31,10 @@ export async function updateSession(request: NextRequest) {
   const signedIn = Boolean(data?.claims?.sub);
   const { pathname } = request.nextUrl;
 
+  // API calls get a 401 instead of a redirect, so the offline outbox keeps its items.
+  if (!signedIn && pathname.startsWith("/api/")) {
+    return NextResponse.json({ error: "not_signed_in" }, { status: 401 });
+  }
   if (!signedIn && !isPublicPath(pathname)) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";

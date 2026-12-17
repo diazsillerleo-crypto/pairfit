@@ -28,6 +28,7 @@ export interface Profile {
   dietitianKcal: number | null;
   onboardingStep: number;
   onboardedAt: string | null;
+  timezone: string;
 }
 
 export interface SetupData {
@@ -71,6 +72,7 @@ export function mapProfile(r: Row): Profile {
     dietitianKcal: num(r.dietitian_kcal),
     onboardingStep: Number(r.onboarding_step ?? 0),
     onboardedAt: (r.onboarded_at as string) ?? null,
+    timezone: (r.timezone as string) || "America/Monterrey",
   };
 }
 
@@ -79,7 +81,8 @@ export function mapCustomExercise(r: Row): Exercise {
   return {
     id: `custom:${r.id as string}`,
     name: r.name as string,
-    requires: [],
+    // Its equipment (if any) decides whether you log a load for it.
+    requires: r.equipment_id ? [[r.equipment_id as string]] : [],
     muscles: r.muscles as Exercise["muscles"],
     pattern: (r.pattern as string) ?? "other",
     compound: Boolean(r.compound),
