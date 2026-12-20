@@ -47,6 +47,8 @@ export type Requirement = string[][];
 export interface Exercise {
   id: string;
   name: string;
+  /** Other names people search for (e.g. "low row machine"). */
+  aliases?: string[];
   requires: Requirement;
   /** Fractional set counting: 1 = prime mover, 0.5 = clear assistant. */
   muscles: Partial<Record<Muscle, number>>;
@@ -54,6 +56,8 @@ export interface Exercise {
   compound: boolean;
   neverToFailure: boolean;
   perSide: boolean;
+  /** Holds (plank, dead hang): the "reps" are seconds. */
+  timed?: boolean;
   repRange?: [number, number];
   speedianceSetup?: string;
   cues: string[];

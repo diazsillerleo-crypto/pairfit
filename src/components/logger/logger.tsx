@@ -327,13 +327,15 @@ function ActiveWorkout({
               {sug.last.sets
                 .map(
                   (s) =>
-                    `${s.load !== null ? `${s.load} ${ex.load?.unit ?? ""} × ` : ""}${s.reps}${s.rir !== null ? ` @${s.rir}` : ""}`,
+                    `${s.load !== null ? `${s.load} ${ex.load?.unit ?? ""} × ` : ""}${s.reps}${ex.timed ? " s" : ""}${s.rir !== null ? ` @${s.rir}` : ""}`,
                 )
                 .join(" · ")}
             </p>
           ) : (
             <p className="text-sm text-muted-foreground">
-              {item.startLoad !== null && ex.id === item.exerciseId ? t("log.fromRoutine") : t("log.firstTime", { rir: sug.rir.max })}
+              {item.startLoad !== null && ex.id === item.exerciseId ? t("log.fromRoutine") : ex.timed
+                  ? t("log.firstTimeTimed")
+                  : t("log.firstTime", { rir: sug.rir.max })}
             </p>
           )}
           {sug.load !== null && (
@@ -364,6 +366,7 @@ function ActiveWorkout({
                 <span className="num flex-1 font-semibold">
                   {s.load !== null ? `${s.load} ${ex.load?.unit ?? ""} × ` : ""}
                   {s.reps}
+                  {ex.timed ? " s" : ""}
                   {s.rir !== null ? ` · RIR ${s.rir}` : ""}
                 </span>
                 <button

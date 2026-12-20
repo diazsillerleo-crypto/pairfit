@@ -75,8 +75,9 @@ export const setupSchema = z
 export const routineExerciseSchema = z.object({
   exerciseId: z.string().min(2).max(60),
   sets: z.number().int().min(1).max(10),
-  repMin: z.number().int().min(1).max(50),
-  repMax: z.number().int().min(1).max(60),
+  // Holds (dead hang, plank) are entered in seconds, up to 3 minutes.
+  repMin: z.number().int().min(1).max(180),
+  repMax: z.number().int().min(1).max(180),
   rir: z.number().int().min(0).max(5).nullable(),
   load: z.number().min(0).max(1000).nullable(),
 }).refine((e) => e.repMax >= e.repMin, { message: "rep_range" });
