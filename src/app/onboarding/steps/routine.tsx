@@ -8,7 +8,7 @@ import { Input, Label } from "@/components/ui/input";
 import { Chip, Field, MultiChips, OptionList, Stepper, Toggle } from "@/components/ui/choice";
 import { auditRoutine, type RoutineDay } from "@/engine/audit";
 import { AuditCard } from "@/components/coach/audit-card";
-import { availableExercises, LIBRARY, LIBRARY_BY_ID } from "@/engine/library";
+import { availableExercises, LIBRARY, LIBRARY_BY_ID, searchExercises } from "@/engine/library";
 import { MUSCLES, PLANNED_MUSCLES, type Exercise, type Experience, type Muscle } from "@/engine/types";
 import type { RoutineInput } from "@/lib/onboarding-schemas";
 import { cn } from "@/lib/utils";
@@ -110,6 +110,8 @@ export function RoutineStep({ initial, onBack, onDone, ctx }: StepProps<RoutineI
 
             {day.exercises.map((ex, ei) => {
               const def = lookup(ex.exerciseId);
+              const unit = def?.timed ? t("common.seconds") : t("common.reps");
+              const maxReps = def?.timed ? 180 : 60;
               return (
                 <div key={ei} className="flex flex-col gap-3 rounded-2xl bg-background p-3">
                   <div className="flex items-start justify-between gap-2">
@@ -121,10 +123,10 @@ export function RoutineStep({ initial, onBack, onDone, ctx }: StepProps<RoutineI
                   <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                     <Stepper label={t("common.sets")} value={ex.sets} min={1} max={10} onChange={(sets) => updateEx(di, ei, { sets })} format={(v) => `${v}×`} />
                     <div className="flex items-center gap-2">
-                      <SmallNumber label={`${t("common.reps")} min`} value={ex.repMin} onChange={(repMin) => updateEx(di, ei, { repMin })} />
+                      <SmallNumber label={`${unit} min`} value={ex.repMin} max={maxReps} onChange={(repMin) => updateEx(di, ei, { repMin })} />
                       <span className="text-muted-foreground">–</span>
-                      <SmallNumber label={`${t("common.reps")} max`} value={ex.repMax} onChange={(repMax) => updateEx(di, ei, { repMax })} />
-                      <span className="text-sm text-muted-foreground">{t("common.reps")}</span>
+                      <SmallNumber label={`${unit} max`} value={ex.repMax} max={maxReps} onChange={(repMax) => updateEx(di, ei, { repMax })} />
+                      <span className="text-sm text-muted-foreground">{unit}</span>
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
@@ -183,7 +185,7 @@ export function RoutineStep({ initial, onBack, onDone, ctx }: StepProps<RoutineI
   );
 }
 
-function SmallNumber({ value, onChange, label }: { value: number; onChange: (v: number) => void; label: string }) {
+function SmallNumber({ value, onChange, label, max = 60 }: { value: number; onChange: (v: number) => void; label: string; max?: number }) {
   return (
     <input
       aria-label={label}
@@ -191,7 +193,7 @@ function SmallNumber({ value, onChange, label }: { value: number; onChange: (v: 
       value={value}
       onChange={(e) => {
         const n = Number(e.target.value.replace(/\D/g, ""));
-        if (!Number.isNaN(n)) onChange(Math.min(60, n));
+        if (!Number.isNaN(n)) onChange(Math.min(max, n));
       }}
       className="num h-11 w-14 rounded-xl border border-border bg-card text-center text-base"
     />
@@ -220,8 +222,7 @@ function ExercisePicker({
     return [...custom, ...mine, ...rest];
   }, [owned, custom]);
   const results = useMemo(() => {
-    const needle = q.trim().toLowerCase();
-    return needle ? pool.filter((e) => e.name.toLowerCase().includes(needle)) : pool;
+    return searchExercises(pool, q);
   }, [q, pool]);
 
   return (

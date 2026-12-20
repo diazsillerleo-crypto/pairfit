@@ -9,9 +9,6 @@ import { lookupFor } from "@/lib/plan";
 import type { UserData } from "@/lib/profile";
 import type { LastSet, Pack, PackExercise } from "@/lib/pack-types";
 
-/** Library holds measured in seconds. */
-const TIMED = new Set(["plank", "side_plank"]);
-
 export async function buildPack(data: UserData, plan: ActivePlan): Promise<Pack> {
   const supabase = await createClient();
   const lookup = lookupFor(data);
@@ -25,7 +22,7 @@ export async function buildPack(data: UserData, plan: ActivePlan): Promise<Pack>
       id: ex.id,
       name: ex.name,
       perSide: ex.perSide,
-      timed: TIMED.has(ex.id),
+      timed: Boolean(ex.timed),
       compound: ex.compound,
       neverToFailure: ex.neverToFailure,
       cues: ex.cues,

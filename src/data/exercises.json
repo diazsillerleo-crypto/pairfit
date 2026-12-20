@@ -588,6 +588,9 @@
  {
   "id": "leg_curl_machine",
   "name": "Seated leg curl machine",
+  "aliases": [
+   "hamstring curl"
+  ],
   "requires": [
    [
     "leg_curl_machine"
@@ -674,6 +677,9 @@
  {
   "id": "leg_extension_machine",
   "name": "Leg extension machine",
+  "aliases": [
+   "quad extension"
+  ],
   "requires": [
    [
     "leg_extension_machine"
@@ -724,6 +730,9 @@
  {
   "id": "calf_raise_machine",
   "name": "Calf raise machine",
+  "aliases": [
+   "standing calf raise machine"
+  ],
   "requires": [
    [
     "calf_raise_machine"
@@ -1322,6 +1331,10 @@
  {
   "id": "machine_row",
   "name": "Machine row",
+  "aliases": [
+   "low row machine",
+   "seated row machine"
+  ],
   "requires": [
    [
     "seated_row_machine"
@@ -1635,6 +1648,11 @@
  {
   "id": "cable_fly",
   "name": "Cable chest fly",
+  "aliases": [
+   "mid cable fly",
+   "conventional cable fly",
+   "middle cable fly"
+  ],
   "requires": [
    [
     "cable_stack",
@@ -2060,6 +2078,10 @@
  {
   "id": "hammer_curl",
   "name": "Hammer curl",
+  "aliases": [
+   "dumbbell hammer curl",
+   "db hammer curl"
+  ],
   "requires": [
    [
     "dumbbells"
@@ -2266,6 +2288,9 @@
  {
   "id": "weighted_chest_dip",
   "name": "Weighted chest dip (lean forward)",
+  "aliases": [
+   "weighted dips"
+  ],
   "requires": [
    [
     "dip_station"
@@ -2372,6 +2397,7 @@
   "compound": false,
   "neverToFailure": false,
   "perSide": false,
+  "timed": true,
   "cues": [
    "Squeeze glutes, ribs down",
    "Straight line"
@@ -2398,6 +2424,7 @@
   "compound": false,
   "neverToFailure": false,
   "perSide": true,
+  "timed": true,
   "cues": [
    "Elbow under the shoulder",
    "Hips high"
@@ -2416,6 +2443,10 @@
  {
   "id": "kneeling_cable_crunch",
   "name": "Kneeling cable crunch",
+  "aliases": [
+   "cable ab crunch",
+   "cable crunch"
+  ],
   "requires": [
    [
     "cable_stack",
@@ -2480,6 +2511,9 @@
  {
   "id": "back_extension",
   "name": "45° back extension",
+  "aliases": [
+   "hyperextension"
+  ],
   "requires": [
    [
     "back_extension_bench"
@@ -2507,6 +2541,341 @@
   "repRange": [
    10,
    15
+  ]
+ },
+ {
+  "id": "low_to_high_cable_fly",
+  "name": "Low-to-high cable fly",
+  "aliases": [
+   "upper chest cable fly",
+   "incline cable fly"
+  ],
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "chest": 1,
+   "front_delts": 0.5
+  },
+  "pattern": "chest_fly",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Pulleys at the lowest position, step forward with a slight lean",
+   "Soft bend in the elbows, sweep the hands up and together to chin height",
+   "Squeeze the upper chest at the top, lower slowly"
+  ],
+  "mistakes": [
+   "Turning it into a front raise with straight arms",
+   "Shrugging the shoulders up"
+  ],
+  "swaps": [
+   "cable_fly",
+   "high_to_low_cable_fly",
+   "pec_deck"
+  ],
+  "speedianceSetup": "Both arms at the lowest position, one handle on each side, step forward until the cables are taut."
+ },
+ {
+  "id": "high_to_low_cable_fly",
+  "name": "High-to-low cable fly",
+  "aliases": [
+   "decline cable fly",
+   "cable crossover"
+  ],
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "chest": 1
+  },
+  "pattern": "chest_fly",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Pulleys above head height, staggered stance with a slight forward lean",
+   "Soft bend in the elbows, sweep the hands down and together in front of the hips",
+   "Control the stretch on the way back"
+  ],
+  "mistakes": [
+   "Bending the elbows into a press",
+   "Letting the shoulders roll forward"
+  ],
+  "swaps": [
+   "cable_fly",
+   "kneeling_high_to_low_cable_fly",
+   "pec_deck"
+  ],
+  "speedianceSetup": "Both arms at the highest position, one handle on each side, step forward until the cables are taut."
+ },
+ {
+  "id": "kneeling_high_to_low_cable_fly",
+  "name": "Kneeling high-to-low cable fly",
+  "aliases": [
+   "kneeling cable fly",
+   "kneeling fly"
+  ],
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "chest": 1
+  },
+  "pattern": "chest_fly",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Kneel between the pulleys set at about head height",
+   "Torso tall, soft bend in the elbows",
+   "Bring the hands down and together in front of the belly, then return slowly"
+  ],
+  "mistakes": [
+   "Sitting back on the heels and losing tension",
+   "Pressing instead of hugging"
+  ],
+  "swaps": [
+   "high_to_low_cable_fly",
+   "cable_fly",
+   "pec_deck"
+  ],
+  "speedianceSetup": "Both arms at a middle-high position, one handle on each side, kneel in the middle facing away from the machine."
+ },
+ {
+  "id": "single_arm_overhead_cable_extension",
+  "name": "Single-arm overhead cable triceps extension",
+  "aliases": [
+   "single handed overhead tricep extension",
+   "one arm overhead cable extension"
+  ],
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "triceps": 1
+  },
+  "pattern": "elbow_extension",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": true,
+  "cues": [
+   "Face away from a low pulley, handle behind the head",
+   "Upper arm stays next to the ear",
+   "Straighten the elbow fully, then let it bend for a deep stretch"
+  ],
+  "mistakes": [
+   "Elbow drifting out to the side",
+   "Arching the lower back"
+  ],
+  "swaps": [
+   "overhead_cable_extension",
+   "single_arm_cable_pushdown",
+   "rope_pushdown"
+  ],
+  "speedianceSetup": "One arm at the lowest position with a handle, face away from the machine and take a split stance."
+ },
+ {
+  "id": "single_arm_cable_pushdown",
+  "name": "Single-arm cable triceps pushdown",
+  "aliases": [
+   "single handed cable tricep extension",
+   "one arm cable triceps extension",
+   "single arm pushdown"
+  ],
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "triceps": 1
+  },
+  "pattern": "elbow_extension",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": true,
+  "cues": [
+   "High pulley, handle in one hand",
+   "Elbow pinned at your side",
+   "Push down until the arm is straight, pause, return slowly"
+  ],
+  "mistakes": [
+   "Elbow moving forward and back",
+   "Leaning over the handle to push with body weight"
+  ],
+  "swaps": [
+   "rope_pushdown",
+   "single_arm_overhead_cable_extension",
+   "overhead_cable_extension"
+  ],
+  "speedianceSetup": "One arm at the highest position with a handle, stand close to the machine."
+ },
+ {
+  "id": "db_pullover",
+  "name": "Dumbbell pullover",
+  "aliases": [
+   "db pullover"
+  ],
+  "requires": [
+   [
+    "dumbbells"
+   ],
+   [
+    "flat_bench",
+    "adjustable_bench"
+   ]
+  ],
+  "muscles": {
+   "lats": 1,
+   "chest": 0.5
+  },
+  "pattern": "vertical_pull",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Lie on the bench holding one dumbbell over the chest with both hands",
+   "Keep a slight bend in the elbows and lower it behind the head until you feel the stretch",
+   "Pull it back over the chest using the lats"
+  ],
+  "mistakes": [
+   "Bending the elbows a lot so it turns into a triceps extension",
+   "Going deeper than the shoulders allow"
+  ],
+  "swaps": [
+   "lat_pulldown_machine",
+   "pull_up"
+  ]
+ },
+ {
+  "id": "single_arm_cable_curl",
+  "name": "Single-arm cable curl",
+  "aliases": [
+   "single handed cable curl",
+   "one arm cable curl"
+  ],
+  "requires": [
+   [
+    "cable_stack",
+    "speediance_gym_monster"
+   ]
+  ],
+  "muscles": {
+   "biceps": 1
+  },
+  "pattern": "elbow_flexion",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": true,
+  "cues": [
+   "Low pulley, handle in one hand, palm up",
+   "Elbow stays at your side",
+   "Curl up, squeeze, lower slowly"
+  ],
+  "mistakes": [
+   "Swinging the body",
+   "Elbow drifting forward"
+  ],
+  "swaps": [
+   "cable_curl",
+   "db_curl",
+   "hammer_curl"
+  ],
+  "speedianceSetup": "One arm at the lowest position with a handle."
+ },
+ {
+  "id": "reverse_curl",
+  "name": "Reverse curl",
+  "aliases": [
+   "reverse grip curl",
+   "overhand curl"
+  ],
+  "requires": [
+   [
+    "ez_bar",
+    "barbell",
+    "dumbbells",
+    "cable_stack",
+    "speediance_gym_monster",
+    "speediance_barbell"
+   ]
+  ],
+  "muscles": {
+   "forearms": 1,
+   "biceps": 0.5
+  },
+  "pattern": "elbow_flexion",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "cues": [
+   "Palms facing down, hands about shoulder width",
+   "Elbows at your sides",
+   "Curl up without letting the wrists bend back, lower slowly"
+  ],
+  "mistakes": [
+   "Wrists dropping as you lift",
+   "Swinging the weight up"
+  ],
+  "swaps": [
+   "hammer_curl",
+   "cable_curl",
+   "db_curl"
+  ],
+  "speedianceSetup": "Bar on the Gym Monster at the lowest position, overhand grip."
+ },
+ {
+  "id": "dead_hang",
+  "name": "Dead hang",
+  "aliases": [
+   "deadhang",
+   "bar hang"
+  ],
+  "requires": [
+   [
+    "pull_up_bar"
+   ]
+  ],
+  "muscles": {
+   "forearms": 1,
+   "lats": 0.5
+  },
+  "pattern": "grip",
+  "compound": false,
+  "neverToFailure": false,
+  "perSide": false,
+  "timed": true,
+  "repRange": [
+   20,
+   45
+  ],
+  "cues": [
+   "Grip the bar about shoulder width, feet off the floor",
+   "Let the body hang long but keep a little tension in the shoulders",
+   "Breathe slowly and hold for the time"
+  ],
+  "mistakes": [
+   "Fully relaxing the shoulders up into the ears if it hurts",
+   "Swinging"
+  ],
+  "swaps": [
+   "pull_up",
+   "hanging_knee_raise"
   ]
  }
 ]
