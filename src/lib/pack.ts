@@ -23,6 +23,7 @@ export async function buildPack(data: UserData, plan: ActivePlan): Promise<Pack>
       name: ex.name,
       perSide: ex.perSide,
       timed: Boolean(ex.timed),
+      twoStacks: Boolean(ex.twoStacks),
       compound: ex.compound,
       neverToFailure: ex.neverToFailure,
       cues: ex.cues,

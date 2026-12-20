@@ -9,6 +9,8 @@ export interface PackExercise {
   perSide: boolean;
   /** Holds (planks): the "reps" are seconds. */
   timed: boolean;
+  /** Flys on a cable crossover: one handle on each of two stacks. Missing in packs saved before it existed. */
+  twoStacks?: boolean;
   compound: boolean;
   neverToFailure: boolean;
   cues: string[];

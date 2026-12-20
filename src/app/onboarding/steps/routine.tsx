@@ -17,7 +17,8 @@ import { StepShell } from "../step-shell";
 import { createCustomExercise, saveRoutine } from "../actions";
 import { useSave, type StepProps } from "../use-save";
 import { NumberInput } from "./setup";
-import { ADDED_WEIGHT } from "@/engine/loadspec";
+import { loadSpecFor, preferredUnit, type OwnedEquipment } from "@/engine/loadspec";
+import { loadLabel as describeLoad } from "@/lib/load-label";
 
 const WEEK = [1, 2, 3, 4, 5, 6, 0];
 
@@ -26,6 +27,8 @@ export interface RoutineCtx {
   priorityMuscles: Muscle[];
   sessionMinutes: number;
   owned: string[];
+  /** Your equipment with its own unit and load settings, from the setup step. */
+  equipment: OwnedEquipment[];
   customExercises: Exercise[];
 }
 
@@ -35,6 +38,7 @@ export function RoutineStep({ initial, onBack, onDone, ctx }: StepProps<RoutineI
   const [custom, setCustom] = useState<Exercise[]>(ctx.customExercises);
   const [picker, setPicker] = useState<number | null>(null);
   const { pending, error, save } = useSave();
+  const unitPref = preferredUnit(ctx.equipment);
 
   const lookup = useMemo(() => {
     const all: Record<string, Exercise> = { ...LIBRARY_BY_ID };
@@ -112,6 +116,7 @@ export function RoutineStep({ initial, onBack, onDone, ctx }: StepProps<RoutineI
               const def = lookup(ex.exerciseId);
               const unit = def?.timed ? t("common.seconds") : t("common.reps");
               const maxReps = def?.timed ? 180 : 60;
+              const spec = def ? loadSpecFor(def, ctx.equipment) : null;
               return (
                 <div key={ei} className="flex flex-col gap-3 rounded-2xl bg-background p-3">
                   <div className="flex items-start justify-between gap-2">
@@ -130,9 +135,13 @@ export function RoutineStep({ initial, onBack, onDone, ctx }: StepProps<RoutineI
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
-                    <Field label={def?.requires.some((g) => g.some((id) => ADDED_WEIGHT.has(id))) ? t("onboarding.routine.addedLoad") : t("onboarding.routine.currentLoad")}>
-                      <NumberInput value={ex.load} onChange={(load) => updateEx(di, ei, { load })} />
-                    </Field>
+                    {spec ? (
+                      <Field label={describeLoad(spec, { twoStacks: def?.twoStacks, fallbackUnit: unitPref })}>
+                        <NumberInput value={ex.load} onChange={(load) => updateEx(di, ei, { load })} suffix={spec.unit} />
+                      </Field>
+                    ) : (
+                      <p className="self-end pb-3 text-sm text-muted-foreground">{t("onboarding.routine.bodyweightOnly")}</p>
+                    )}
                     <Field label={t("onboarding.routine.usualRir")}>
                       <select
                         value={ex.rir === null ? "" : String(ex.rir)}

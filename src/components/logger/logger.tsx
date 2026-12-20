@@ -29,7 +29,7 @@ import {
 import type { Pack, PackExercise, PackItem } from "@/lib/pack-types";
 import { cn } from "@/lib/utils";
 import { t } from "@/i18n";
-import { ADDED_WEIGHT } from "@/engine/loadspec";
+import { loadLabel as describeLoad } from "@/lib/load-label";
 import { LoadInput } from "./load-input";
 import { RestTimer, unlockAudio } from "./rest-timer";
 import { ExerciseSheet } from "./exercise-sheet";
@@ -226,14 +226,7 @@ function ActiveWorkout({
     window.location.assign("/today");
   };
 
-  const loadLabel =
-    ex.load && ADDED_WEIGHT.has(ex.load.equipmentId)
-      ? t("log.loadAdded")
-      : ex.load?.loadMode === "per_arm"
-        ? t("log.loadPerArm")
-        : ex.load?.loadMode === "per_dumbbell"
-          ? t("log.loadPerDumbbell")
-          : t("log.load");
+  const loadLabel = describeLoad(ex.load, { twoStacks: ex.twoStacks, fallbackUnit: ex.load?.unit ?? "lb" });
   const rirText =
     sug.rir.min === sug.rir.max
       ? String(sug.rir.min)

@@ -991,6 +991,7 @@
   "compound": true,
   "neverToFailure": false,
   "perSide": false,
+  "twoStacks": true,
   "cues": [
    "Sit tall, arms reaching up",
    "Pull elbows down to the ribs",
@@ -1551,6 +1552,7 @@
   "compound": true,
   "neverToFailure": false,
   "perSide": false,
+  "twoStacks": true,
   "cues": [
    "Staggered stance facing away",
    "Press forward and slightly together"
@@ -1666,6 +1668,7 @@
   "compound": false,
   "neverToFailure": false,
   "perSide": false,
+  "twoStacks": true,
   "cues": [
    "Slight elbow bend, hug a tree",
    "Stretch under control"
@@ -2564,6 +2567,7 @@
   "compound": false,
   "neverToFailure": false,
   "perSide": false,
+  "twoStacks": true,
   "cues": [
    "Pulleys at the lowest position, step forward with a slight lean",
    "Soft bend in the elbows, sweep the hands up and together to chin height",
@@ -2600,6 +2604,7 @@
   "compound": false,
   "neverToFailure": false,
   "perSide": false,
+  "twoStacks": true,
   "cues": [
    "Pulleys above head height, staggered stance with a slight forward lean",
    "Soft bend in the elbows, sweep the hands down and together in front of the hips",
@@ -2636,6 +2641,7 @@
   "compound": false,
   "neverToFailure": false,
   "perSide": false,
+  "twoStacks": true,
   "cues": [
    "Kneel between the pulleys set at about head height",
    "Torso tall, soft bend in the elbows",
