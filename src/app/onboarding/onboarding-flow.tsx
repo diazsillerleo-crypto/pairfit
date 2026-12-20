@@ -97,6 +97,7 @@ export function OnboardingFlow({ data, initialStep, returnTo }: { data: UserData
             priorityMuscles: p.priorityMuscles,
             sessionMinutes: p.sessionMinutes ?? 60,
             owned,
+            equipment: data.setup?.equipment ?? [],
             customExercises: data.customExercises,
           }}
         />

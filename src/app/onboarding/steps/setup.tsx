@@ -5,7 +5,9 @@ import { ChevronDown } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Chip, Field, MultiChips, OptionList, Toggle } from "@/components/ui/choice";
-import { DEFAULT_SELECTION, EQUIPMENT, EQUIPMENT_BY_ID, type EquipmentDef, type SetupKind } from "@/data/equipment";
+import { DEFAULT_SELECTION, defaultsIn, EQUIPMENT, EQUIPMENT_BY_ID, type EquipmentDef, type SetupKind, type WeightUnit } from "@/data/equipment";
+import { preferredUnit } from "@/engine/loadspec";
+import { convertItem } from "@/lib/equipment-units";
 import {
   SETUP_KINDS,
   SPEEDIANCE_MODELS,
@@ -29,8 +31,9 @@ export interface SetupDraft {
   speediance: Speediance | null;
 }
 
-function defaultItem(def: EquipmentDef): EquipmentItem {
-  const d = def.defaults;
+function defaultItem(def: EquipmentDef, unit: WeightUnit): EquipmentItem {
+  // The Gym Monster keeps its own unit (asked separately); everything else follows your gym.
+  const d = def.id === SPEEDIANCE ? def.defaults : def.defaults && defaultsIn(def, unit);
   return {
     equipmentId: def.id,
     unit: d?.unit ?? null,
@@ -41,8 +44,8 @@ function defaultItem(def: EquipmentDef): EquipmentItem {
   };
 }
 
-function defaultsFor(kind: SetupKind): Record<string, EquipmentItem> {
-  return Object.fromEntries(DEFAULT_SELECTION[kind].map((id) => [id, defaultItem(EQUIPMENT_BY_ID[id])]));
+function defaultsFor(kind: SetupKind, unit: WeightUnit): Record<string, EquipmentItem> {
+  return Object.fromEntries(DEFAULT_SELECTION[kind].map((id) => [id, defaultItem(EQUIPMENT_BY_ID[id], unit)]));
 }
 
 export function SetupStep({ initial, onBack, onDone }: StepProps<SetupDraft>) {
@@ -50,10 +53,13 @@ export function SetupStep({ initial, onBack, onDone }: StepProps<SetupDraft>) {
   const [items, setItems] = useState<Record<string, EquipmentItem>>(() =>
     initial.kind ? Object.fromEntries(initial.equipment.map((e) => [e.equipmentId, e])) : {},
   );
+  const [gymUnit, setGymUnit] = useState<WeightUnit>(() =>
+    preferredUnit(initial.equipment.filter((e) => e.equipmentId !== SPEEDIANCE && EQUIPMENT_BY_ID[e.equipmentId]?.loaded)),
+  );
   const [sp, setSp] = useState<Speediance>(
     initial.speediance ?? { model: "not_sure", footboardLock: true, modes: ["standard"], comfortableMaxPerArm: null },
   );
-  const machine = items[SPEEDIANCE] ?? defaultItem(EQUIPMENT_BY_ID[SPEEDIANCE]);
+  const machine = items[SPEEDIANCE] ?? defaultItem(EQUIPMENT_BY_ID[SPEEDIANCE], "lb");
   const [afterTap, setAfterTap] = useState<string>(
     machine.minLoad !== null && machine.step !== null ? String(machine.minLoad + machine.step) : "",
   );
@@ -62,7 +68,7 @@ export function SetupStep({ initial, onBack, onDone }: StepProps<SetupDraft>) {
   function chooseKind(k: SetupKind) {
     setKind(k);
     // Keep what's already ticked if the kind didn't change; otherwise start from sensible defaults.
-    if (k !== kind) setItems(k === initial.kind ? Object.fromEntries(initial.equipment.map((e) => [e.equipmentId, e])) : defaultsFor(k));
+    if (k !== kind) setItems(k === initial.kind ? Object.fromEntries(initial.equipment.map((e) => [e.equipmentId, e])) : defaultsFor(k, gymUnit));
   }
 
   const visible = useMemo(() => (kind ? EQUIPMENT.filter((e) => e.setups.includes(kind) && e.id !== SPEEDIANCE) : []), [kind]);
@@ -76,9 +82,17 @@ export function SetupStep({ initial, onBack, onDone }: StepProps<SetupDraft>) {
     setItems((prev) => {
       const next = { ...prev };
       if (next[def.id]) delete next[def.id];
-      else next[def.id] = defaultItem(def);
+      else next[def.id] = defaultItem(def, gymUnit);
       return next;
     });
+  }
+  function chooseGymUnit(u: WeightUnit) {
+    setGymUnit(u);
+    setItems((prev) =>
+      Object.fromEntries(
+        Object.entries(prev).map(([id, item]) => [id, id === SPEEDIANCE ? item : convertItem(EQUIPMENT_BY_ID[id], item, u)]),
+      ),
+    );
   }
   function patch(id: string, p: Partial<EquipmentItem>) {
     setItems((prev) => ({ ...prev, [id]: { ...prev[id], ...p } }));
@@ -174,6 +188,15 @@ export function SetupStep({ initial, onBack, onDone }: StepProps<SetupDraft>) {
           <h2 className="text-lg font-semibold">
             {kind === "home_speediance" ? t("onboarding.setup.speediance.otherItems") : t("onboarding.setup.checklist")}
           </h2>
+          <Field label={t("onboarding.setup.gymUnit")} hint={t("onboarding.setup.gymUnitHint")}>
+            <div className="flex gap-2">
+              {(["lb", "kg"] as const).map((u) => (
+                <Chip key={u} selected={gymUnit === u} onClick={() => chooseGymUnit(u)}>
+                  {t(`common.${u}`)}
+                </Chip>
+              ))}
+            </div>
+          </Field>
           {groups.map(([group, defs]) => (
             <div key={group} className="flex flex-col gap-2">
               <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{t(`onboarding.setup.groups.${group}`)}</span>

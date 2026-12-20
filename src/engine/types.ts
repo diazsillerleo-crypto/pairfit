@@ -56,6 +56,8 @@ export interface Exercise {
   compound: boolean;
   neverToFailure: boolean;
   perSide: boolean;
+  /** On a gym cable crossover, one handle on each of two weight stacks (flys): log one stack. */
+  twoStacks?: boolean;
   /** Holds (plank, dead hang): the "reps" are seconds. */
   timed?: boolean;
   repRange?: [number, number];

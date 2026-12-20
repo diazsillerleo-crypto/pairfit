@@ -1,4 +1,4 @@
-import { EQUIPMENT, type LoadMode, type WeightUnit } from "@/data/equipment";
+import { defaultsIn, EQUIPMENT, type LoadMode, type WeightUnit } from "@/data/equipment";
 import type { LoadSpec } from "./progression";
 import type { Exercise } from "./types";
 
@@ -21,8 +21,21 @@ export interface ExerciseLoad extends LoadSpec {
 const GYM_MONSTER = "speediance_gym_monster";
 const DEF_BY_ID = new Map(EQUIPMENT.map((e) => [e.id, e]));
 
+/** The unit most of your equipment uses (lb when there's nothing to go on: most gyms are in lb). */
+export function preferredUnit(owned: Pick<OwnedEquipment, "unit">[]): WeightUnit {
+  let kg = 0;
+  let lb = 0;
+  for (const o of owned) {
+    if (o.unit === "kg") kg++;
+    else if (o.unit === "lb") lb++;
+  }
+  return kg > lb ? "kg" : "lb";
+}
+
 /** Fallback for a custom exercise on equipment we don't know (e.g. a gym machine). */
-export const CUSTOM_DEFAULT: ExerciseLoad = { unit: "kg", loadMode: "total", min: 0, step: 2.5, equipmentId: "custom" };
+export function customDefault(unit: WeightUnit): ExerciseLoad {
+  return { unit, loadMode: "total", min: 0, step: unit === "lb" ? 5 : 2.5, equipmentId: "custom" };
+}
 
 /**
  * How load is set for this exercise with this person's equipment, or null for
@@ -58,11 +71,11 @@ export function loadSpecFor(ex: Pick<Exercise, "requires" | "id">, owned: OwnedE
     for (const id of group) {
       const def = DEF_BY_ID.get(id);
       if (!def?.loaded || !def.defaults || id.startsWith("speediance_")) continue;
-      const d = def.defaults;
+      const d = defaultsIn(def, preferredUnit(owned))!;
       return { equipmentId: id, unit: d.unit, loadMode: d.loadMode, min: d.min, step: d.step, max: d.max };
     }
   }
   // Your own exercises are almost always a machine or free weight: log a load (0 is fine).
-  if (ex.id.startsWith("custom:")) return CUSTOM_DEFAULT;
+  if (ex.id.startsWith("custom:")) return customDefault(preferredUnit(owned));
   return null;
 }
