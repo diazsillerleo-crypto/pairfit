@@ -13,7 +13,8 @@ import {
   trainingSchema,
 } from "@/lib/onboarding-schemas";
 import { allowedGoals } from "@/engine/nutrition";
-import { mapCustomExercise } from "@/lib/profile";
+import { loadUserData, mapCustomExercise } from "@/lib/profile";
+import { buildAndSaveStarterPlan } from "@/lib/plan";
 import type { Exercise } from "@/engine/types";
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
@@ -200,6 +201,13 @@ export async function finishOnboarding(): Promise<ActionResult> {
   if (!data?.onboarded_at) {
     const r = await supabase.from("profiles").update({ onboarded_at: new Date().toISOString(), onboarding_step: 8 }).eq("id", uid);
     if (r.error) return fail(r.error);
+  }
+  // Your training plan follows your answers: (re)build the starter plan now.
+  try {
+    const fresh = await loadUserData();
+    if (fresh) await buildAndSaveStarterPlan(fresh, { rebuild: true });
+  } catch (e) {
+    return fail(e);
   }
   revalidatePath("/", "layout");
   return { ok: true };
