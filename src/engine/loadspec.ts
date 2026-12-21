@@ -45,35 +45,38 @@ export function customDefault(unit: WeightUnit): ExerciseLoad {
 /** Equipment whose load is added to your body weight (log only the added weight). */
 export const ADDED_WEIGHT = new Set(["dip_belt"]);
 
-export function loadSpecFor(ex: Pick<Exercise, "requires" | "id">, owned: OwnedEquipment[]): ExerciseLoad | null {
+export function loadSpecFor(ex: Pick<Exercise, "requires" | "id" | "addLoad">, owned: OwnedEquipment[]): ExerciseLoad | null {
   const byId = new Map(owned.map((o) => [o.equipmentId, o]));
-  for (const group of ex.requires) {
-    for (const raw of group) {
-      // Speediance accessories (barbell, handles, rope, straps) are loaded by the Gym Monster itself.
-      const id = raw.startsWith("speediance_") && byId.has(raw) && byId.has(GYM_MONSTER) ? GYM_MONSTER : raw;
-      const def = DEF_BY_ID.get(id);
-      const mine = byId.get(id);
-      if (!def?.loaded || !def.defaults || !mine) continue;
-      const d = def.defaults;
-      const step = mine.step && mine.step > 0 ? mine.step : d.step;
-      return {
-        equipmentId: id,
-        unit: mine.unit ?? d.unit,
-        loadMode: mine.loadMode ?? d.loadMode,
-        min: mine.minLoad ?? d.min,
-        step,
-        max: mine.maxLoad ?? d.max,
-      };
-    }
+  // Required equipment first, then the weight you can optionally add (dumbbells on a split squat, a belt on dips).
+  const candidates: { id: string; optional: boolean }[] = [
+    ...ex.requires.flat().map((id) => ({ id, optional: false })),
+    ...(ex.addLoad ?? []).map((id) => ({ id, optional: true })),
+  ];
+  // Optional weight can always be 0: you may do the move with body weight only.
+  const floor = (optional: boolean, min: number) => (optional ? 0 : min);
+  for (const { id: raw, optional } of candidates) {
+    // Speediance accessories (barbell, handles, rope, straps) are loaded by the Gym Monster itself.
+    const id = raw.startsWith("speediance_") && byId.has(raw) && byId.has(GYM_MONSTER) ? GYM_MONSTER : raw;
+    const def = DEF_BY_ID.get(id);
+    const mine = byId.get(id);
+    if (!def?.loaded || !def.defaults || !mine) continue;
+    const d = def.defaults;
+    const step = mine.step && mine.step > 0 ? mine.step : d.step;
+    return {
+      equipmentId: id,
+      unit: mine.unit ?? d.unit,
+      loadMode: mine.loadMode ?? d.loadMode,
+      min: floor(optional, mine.minLoad ?? d.min),
+      step,
+      max: mine.maxLoad ?? d.max,
+    };
   }
   // You do this exercise but didn't tick its loaded equipment (e.g. a dip belt): use the catalogue defaults.
-  for (const group of ex.requires) {
-    for (const id of group) {
-      const def = DEF_BY_ID.get(id);
-      if (!def?.loaded || !def.defaults || id.startsWith("speediance_")) continue;
-      const d = defaultsIn(def, preferredUnit(owned))!;
-      return { equipmentId: id, unit: d.unit, loadMode: d.loadMode, min: d.min, step: d.step, max: d.max };
-    }
+  for (const { id, optional } of candidates) {
+    const def = DEF_BY_ID.get(id);
+    if (!def?.loaded || !def.defaults || id.startsWith("speediance_")) continue;
+    const d = defaultsIn(def, preferredUnit(owned))!;
+    return { equipmentId: id, unit: d.unit, loadMode: d.loadMode, min: floor(optional, d.min), step: d.step, max: d.max };
   }
   // Your own exercises are almost always a machine or free weight: log a load (0 is fine).
   if (ex.id.startsWith("custom:")) return customDefault(preferredUnit(owned));

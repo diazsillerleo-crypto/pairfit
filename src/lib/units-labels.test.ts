@@ -65,3 +65,33 @@ describe("load labels say the unit and what the number means", () => {
     expect(loadLabel(spec, { twoStacks: true, fallbackUnit: "lb" })).toBe("Load per arm (lb)");
   });
 });
+
+describe("body-weight moves you can add weight to", () => {
+  const gym = [own("dumbbells", "lb"), own("barbell", "lb"), own("flat_bench")];
+  it("Bulgarian split squat takes dumbbells, from 0 (body weight)", () => {
+    const spec = loadSpecFor(LIBRARY_BY_ID.bulgarian_split_squat, gym);
+    expect(spec).toMatchObject({ equipmentId: "dumbbells", unit: "lb", min: 0, step: 5 });
+    expect(loadLabel(spec, { fallbackUnit: "lb" })).toBe("Weight per dumbbell (lb)");
+  });
+  it("uses a barbell when that's what you have", () => {
+    expect(loadSpecFor(LIBRARY_BY_ID.bulgarian_split_squat, [own("barbell", "lb")])).toMatchObject({ equipmentId: "barbell", min: 0 });
+  });
+  it("still offers a load with nothing ticked", () => {
+    expect(loadSpecFor(LIBRARY_BY_ID.bulgarian_split_squat, [])).toMatchObject({ equipmentId: "dumbbells", min: 0 });
+    expect(loadSpecFor(LIBRARY_BY_ID.dips, [])).toMatchObject({ equipmentId: "dip_belt", min: 0 });
+  });
+  it("Gym Monster loads a split squat for a home setup", () => {
+    const home = [{ equipmentId: "speediance_gym_monster", unit: "lb" as const, loadMode: "per_arm" as const, minLoad: 8, step: 1, maxLoad: 100 }];
+    expect(loadSpecFor(LIBRARY_BY_ID.bulgarian_split_squat, home)).toMatchObject({ equipmentId: "speediance_gym_monster", min: 0, step: 1 });
+  });
+  it("every add-on is real loaded equipment, and squats/lunges/hinges are loadable", () => {
+    for (const e of Object.values(LIBRARY_BY_ID)) {
+      for (const id of e.addLoad ?? []) expect(EQUIPMENT_BY_ID[id]?.loaded, `${e.id} ${id}`).toBe(true);
+      if (["squat", "lunge", "hinge", "hip_thrust"].includes(e.pattern) && !e.requires.flat().some((i) => i.startsWith("speediance_"))) expect(loadSpecFor(e, []), e.id).not.toBeNull();
+    }
+  });
+  it("plain pull-ups and chest dips stay body weight (they have weighted versions)", () => {
+    expect(loadSpecFor(LIBRARY_BY_ID.pull_up, [])).toBeNull();
+    expect(loadSpecFor(LIBRARY_BY_ID.chest_dip, [])).toBeNull();
+  });
+});

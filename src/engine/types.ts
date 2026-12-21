@@ -50,6 +50,8 @@ export interface Exercise {
   /** Other names people search for (e.g. "low row machine"). */
   aliases?: string[];
   requires: Requirement;
+  /** Weight you can optionally add, best first (e.g. dumbbells on a split squat). Logged from 0. */
+  addLoad?: string[];
   /** Fractional set counting: 1 = prime mover, 0.5 = clear assistant. */
   muscles: Partial<Record<Muscle, number>>;
   pattern: string;
