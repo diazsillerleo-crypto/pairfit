@@ -102,7 +102,7 @@ export async function loadUserData(): Promise<UserData | null> {
 
   const [profile, weight, setup, routine, custom] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", uid).single(),
-    supabase.from("body_metrics").select("weight_kg").not("weight_kg", "is", null).order("measured_on", { ascending: false }).limit(1).maybeSingle(),
+    supabase.from("body_metrics").select("weight_kg").eq("user_id", uid).not("weight_kg", "is", null).order("measured_on", { ascending: false }).limit(1).maybeSingle(),
     supabase.from("training_setups").select("id, kind, details, user_equipment(*)").eq("is_primary", true).maybeSingle(),
     supabase.from("baseline_routines").select("mode, body").maybeSingle(),
     supabase.from("user_exercises").select("*").order("created_at"),

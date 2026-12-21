@@ -2,6 +2,10 @@ import { NextResponse } from "next/server";
 import { localDate } from "@/engine/calendar";
 import { findPrs, updateBests, type PrHit, type SetForRecord } from "@/engine/records";
 import { computeStreak } from "@/engine/streak";
+import { loadSpecFor } from "@/engine/loadspec";
+import { keysForDeletedWorkout, prEvent, streakEvents, workoutEvent, type ExerciseInfo, type NewFeedEvent } from "@/lib/feed";
+import { lookupFor } from "@/lib/plan";
+import { loadUserData } from "@/lib/profile";
 import { createClient } from "@/lib/supabase/server";
 import { syncBatchSchema } from "@/lib/sync-schema";
 
@@ -60,16 +64,37 @@ export async function POST(request: Request) {
   if (b.deletedWorkoutIds.length) {
     const { error } = await supabase.from("workouts").delete().in("id", b.deletedWorkoutIds);
     if (error) return fail(error);
+    // Their feed events go too (reactions and comments cascade).
+    const or = b.deletedWorkoutIds
+      .map(keysForDeletedWorkout)
+      .flatMap((k) => [`dedupe_key.eq.${k.exact}`, `dedupe_key.like.${k.prefix}*`])
+      .join(",");
+    const { error: fe } = await supabase.from("feed_events").delete().eq("actor_id", uid).or(or);
+    if (fe) return fail(fe);
   }
 
   // PRs and streak for workouts finished in this batch.
   const finished = b.workouts.filter((w) => w.finishedAt).sort((a, c) => a.finishedAt!.localeCompare(c.finishedAt!));
   const prs: (PrHit & { workoutId: string })[] = [];
+  const events: NewFeedEvent[] = [];
+  let info: (exerciseId: string) => ExerciseInfo = (id) => ({ name: id, unit: null, timed: false });
+  if (finished.length) {
+    const data = await loadUserData();
+    if (data) {
+      const lookup = lookupFor(data);
+      const owned = data.setup?.equipment ?? [];
+      info = (id) => {
+        const ex = lookup(id);
+        return { name: ex?.name ?? id, unit: ex ? (loadSpecFor(ex, owned)?.unit ?? null) : null, timed: Boolean(ex?.timed) };
+      };
+    }
+  }
   if (finished.length) {
     const ids = finished.map((w) => w.id);
     const { data: rows, error } = await supabase
       .from("workout_sets")
       .select("workout_id, exercise_id, load_kg, reps, workouts!inner(finished_at)")
+      .eq("user_id", uid) // the partner's shared rows are readable too
       .not("workouts.finished_at", "is", null)
       .limit(20000);
     if (error) return fail(error);
@@ -82,9 +107,11 @@ export async function POST(request: Request) {
     for (const w of finished) {
       const sets = (rows ?? []).filter((r) => r.workout_id === w.id).map(toSet);
       const hits = findPrs(sets, bests);
+      events.push(workoutEvent(w, sets, info));
       prs.push(...hits.map((h) => ({ ...h, workoutId: w.id })));
       bests = updateBests(bests, sets);
     }
+    events.push(...prs.map((p) => prEvent(p, info)));
     if (prs.length) {
       const { error: pe } = await supabase.from("personal_records").upsert(
         prs.map((p) => ({
@@ -109,9 +136,10 @@ export async function POST(request: Request) {
     const [{ data: profile }, { data: sessions }, { data: dates }] = await Promise.all([
       supabase.from("profiles").select("timezone").eq("id", uid).single(),
       supabase.from("plan_sessions").select("weekday, plans!inner(status)").eq("plans.status", "active"),
-      supabase.from("workouts").select("local_date").not("finished_at", "is", null).order("local_date", { ascending: false }).limit(400),
+      supabase.from("workouts").select("local_date").eq("user_id", uid).not("finished_at", "is", null).order("local_date", { ascending: false }).limit(400),
     ]);
     const today = localDate(new Date(), profile?.timezone ?? "America/Monterrey");
+    const { data: before } = await supabase.from("user_stats").select("current_streak").eq("user_id", uid).maybeSingle();
     streak = computeStreak(
       (sessions ?? []).map((s) => s.weekday as number),
       (dates ?? []).map((d) => d.local_date as string),
@@ -120,6 +148,16 @@ export async function POST(request: Request) {
     await supabase
       .from("user_stats")
       .upsert({ user_id: uid, current_streak: streak.current, best_streak: streak.best, updated_at: new Date().toISOString() });
+    if (finished.length) events.push(...streakEvents(before?.current_streak ?? 0, streak.current, today));
+  }
+
+  if (events.length) {
+    // Same dedupe key = same event, so a re-sent batch never posts twice.
+    const { error: ee } = await supabase.from("feed_events").upsert(
+      events.map((e) => ({ actor_id: uid, type: e.type, category: e.category, payload: e.payload, dedupe_key: e.dedupeKey })),
+      { onConflict: "actor_id,dedupe_key", ignoreDuplicates: true },
+    );
+    if (ee) return fail(ee);
   }
 
   return NextResponse.json({ ok: true, prs, streak });

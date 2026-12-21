@@ -91,7 +91,7 @@ export async function saveGoals(input: unknown): Promise<ActionResult> {
   // Guardrail in code (the database enforces it too).
   const [{ data: prof }, { data: w }] = await Promise.all([
     supabase.from("profiles").select("height_cm").eq("id", uid).single(),
-    supabase.from("body_metrics").select("weight_kg").not("weight_kg", "is", null).order("measured_on", { ascending: false }).limit(1).maybeSingle(),
+    supabase.from("body_metrics").select("weight_kg").eq("user_id", uid).not("weight_kg", "is", null).order("measured_on", { ascending: false }).limit(1).maybeSingle(),
   ]);
   if (prof?.height_cm && w?.weight_kg && !allowedGoals(Number(w.weight_kg), Number(prof.height_cm)).includes(p.data.goal)) {
     return { ok: false, error: "fat_loss_blocked_low_bmi" };

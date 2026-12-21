@@ -9,6 +9,8 @@ import { getCurrentUser } from "@/lib/supabase/server";
 import { signOut } from "@/app/auth-actions";
 import { THEME_COOKIE, decodeTheme } from "@/theme/cookie";
 import { ThemePicker } from "./theme-picker";
+import { PairStatus, SharingSettings } from "@/components/partner/sharing-settings";
+import { loadPartnerState, loadShareSettings } from "@/lib/partner";
 import { t } from "@/i18n";
 
 export const metadata: Metadata = { title: t("nav.settings") };
@@ -16,6 +18,7 @@ export const metadata: Metadata = { title: t("nav.settings") };
 export default async function SettingsPage() {
   const user = await getCurrentUser();
   const theme = decodeTheme((await cookies()).get(THEME_COOKIE)?.value);
+  const [sharing, partner] = await Promise.all([loadShareSettings(), loadPartnerState({ feed: false })]);
   return (
     <>
       <PageHeader title={t("settings.title")} />
@@ -23,6 +26,17 @@ export default async function SettingsPage() {
         <CardTitle className="mb-4">{t("settings.appearance")}</CardTitle>
         <ThemePicker initialAccent={theme.accent} initialMode={theme.mode} />
       </Card>
+      <Card>
+        <CardTitle className="mb-1">{t("settings.partner")}</CardTitle>
+        <PairStatus partnerName={partner?.partner?.name ?? null} />
+      </Card>
+      {sharing && (
+        <Card>
+          <CardTitle className="mb-1">{t("settings.sharing")}</CardTitle>
+          <CardText className="mb-2">{t("settings.sharingHint")}</CardText>
+          <SharingSettings initial={sharing} />
+        </Card>
+      )}
       <Card>
         <CardTitle className="mb-1">{t("settings.notifications")}</CardTitle>
         <CardText>{t("settings.notificationsLater")}</CardText>
