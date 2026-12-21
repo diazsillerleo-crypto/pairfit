@@ -318,6 +318,11 @@
   "id": "glute_bridge",
   "name": "Glute bridge",
   "requires": [],
+  "addLoad": [
+   "barbell",
+   "dumbbells",
+   "speediance_gym_monster"
+  ],
   "muscles": {
    "glutes": 1,
    "hamstrings": 0.5
@@ -471,6 +476,13 @@
     "step"
    ]
   ],
+  "addLoad": [
+   "dumbbells",
+   "kettlebells",
+   "barbell",
+   "smith_machine",
+   "speediance_gym_monster"
+  ],
   "muscles": {
    "quads": 1,
    "glutes": 1,
@@ -529,6 +541,13 @@
   "id": "reverse_lunge",
   "name": "Reverse lunge",
   "requires": [],
+  "addLoad": [
+   "dumbbells",
+   "kettlebells",
+   "barbell",
+   "smith_machine",
+   "speediance_gym_monster"
+  ],
   "muscles": {
    "quads": 1,
    "glutes": 1,
@@ -707,6 +726,11 @@
   "id": "standing_calf_raise",
   "name": "Standing calf raise",
   "requires": [],
+  "addLoad": [
+   "dumbbells",
+   "smith_machine",
+   "speediance_gym_monster"
+  ],
   "muscles": {
    "calves": 1
   },
@@ -1602,6 +1626,9 @@
   "id": "push_up",
   "name": "Push-up",
   "requires": [],
+  "addLoad": [
+   "dip_belt"
+  ],
   "muscles": {
    "chest": 1,
    "triceps": 0.5,
@@ -2234,6 +2261,9 @@
     "dip_station"
    ]
   ],
+  "addLoad": [
+   "dip_belt"
+  ],
   "muscles": {
    "chest": 0.5,
    "triceps": 1,
@@ -2489,6 +2519,9 @@
     "dip_station"
    ]
   ],
+  "addLoad": [
+   "dumbbells"
+  ],
   "muscles": {
    "abs": 1
   },
@@ -2521,6 +2554,10 @@
    [
     "back_extension_bench"
    ]
+  ],
+  "addLoad": [
+   "dumbbells",
+   "kettlebells"
   ],
   "muscles": {
    "lower_back": 1,
@@ -2856,6 +2893,9 @@
    [
     "pull_up_bar"
    ]
+  ],
+  "addLoad": [
+   "dip_belt"
   ],
   "muscles": {
    "forearms": 1,
