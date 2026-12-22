@@ -11,6 +11,10 @@ import { THEME_COOKIE, decodeTheme } from "@/theme/cookie";
 import { ThemePicker } from "./theme-picker";
 import { PairStatus, SharingSettings } from "@/components/partner/sharing-settings";
 import { loadPartnerState, loadShareSettings } from "@/lib/partner";
+import { NotificationSettings, type NotifyPrefsView } from "@/components/notifications/notification-settings";
+import { createClient } from "@/lib/supabase/server";
+import { serverEnv } from "@/lib/server-env";
+import { DEFAULT_PREFS } from "@/lib/notify-rules";
 import { t } from "@/i18n";
 
 export const metadata: Metadata = { title: t("nav.settings") };
@@ -18,7 +22,7 @@ export const metadata: Metadata = { title: t("nav.settings") };
 export default async function SettingsPage() {
   const user = await getCurrentUser();
   const theme = decodeTheme((await cookies()).get(THEME_COOKIE)?.value);
-  const [sharing, partner] = await Promise.all([loadShareSettings(), loadPartnerState({ feed: false })]);
+  const [sharing, partner, notify] = await Promise.all([loadShareSettings(), loadPartnerState({ feed: false }), loadNotifyPrefs()]);
   return (
     <>
       <PageHeader title={t("settings.title")} />
@@ -38,8 +42,8 @@ export default async function SettingsPage() {
         </Card>
       )}
       <Card>
-        <CardTitle className="mb-1">{t("settings.notifications")}</CardTitle>
-        <CardText>{t("settings.notificationsLater")}</CardText>
+        <CardTitle className="mb-3">{t("settings.notifications")}</CardTitle>
+        <NotificationSettings vapidPublicKey={serverEnv.vapid?.publicKey ?? null} initial={notify} />
       </Card>
       <Card>
         <CardTitle className="mb-1">{t("settings.account")}</CardTitle>
@@ -59,4 +63,22 @@ export default async function SettingsPage() {
       </Card>
     </>
   );
+}
+
+const hm = (v: unknown, d: string) => (typeof v === "string" ? v.slice(0, 5) : d);
+
+async function loadNotifyPrefs(): Promise<NotifyPrefsView> {
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("profiles")
+    .select("reminders_on, reminder_time, partner_pushes_on, nudges_muted, quiet_start, quiet_end")
+    .maybeSingle();
+  return {
+    reminders_on: data?.reminders_on ?? DEFAULT_PREFS.remindersOn,
+    reminder_time: hm(data?.reminder_time, DEFAULT_PREFS.reminderTime),
+    partner_pushes_on: data?.partner_pushes_on ?? DEFAULT_PREFS.partnerPushesOn,
+    nudges_muted: data?.nudges_muted ?? DEFAULT_PREFS.nudgesMuted,
+    quiet_start: hm(data?.quiet_start, DEFAULT_PREFS.quietStart),
+    quiet_end: hm(data?.quiet_end, DEFAULT_PREFS.quietEnd),
+  };
 }

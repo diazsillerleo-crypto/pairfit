@@ -1,8 +1,10 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { z } from "zod";
 import { REACTIONS } from "@/lib/feed";
+import { notifyComment, notifyReaction, nudgePartner as sendNudge, type NudgeResult } from "@/lib/notify";
 import { SHARE_KEYS, type ShareKey } from "@/lib/partner";
 import { createClient } from "@/lib/supabase/server";
 
@@ -60,6 +62,7 @@ export async function setReaction(input: { eventId: string; emoji: string; on: b
     ? await supabase.from("reactions").upsert({ event_id: eventId, user_id: uid, emoji }, { onConflict: "event_id,user_id,emoji", ignoreDuplicates: true })
     : await supabase.from("reactions").delete().eq("event_id", eventId).eq("user_id", uid).eq("emoji", emoji);
   if (error) return { ok: false, error: "generic" };
+  if (on) after(() => notifyReaction(uid, eventId, emoji).catch((e) => console.error("notifyReaction", e)));
   return { ok: true };
 }
 
@@ -70,8 +73,13 @@ export async function addComment(input: { eventId: string; body: string }): Prom
   if (!p.success) return { ok: false, error: "invalid" };
   const { supabase, uid } = await client();
   if (!uid) return { ok: false, error: "not_signed_in" };
-  const { error } = await supabase.from("comments").insert({ event_id: p.data.eventId, user_id: uid, body: p.data.body });
+  const { data, error } = await supabase
+    .from("comments")
+    .insert({ event_id: p.data.eventId, user_id: uid, body: p.data.body })
+    .select("id")
+    .single();
   if (error) return { ok: false, error: "generic" };
+  after(() => notifyComment(uid, data.id, p.data.body).catch((e) => console.error("notifyComment", e)));
   return { ok: true };
 }
 
@@ -94,4 +102,14 @@ export async function saveSharing(key: string, value: boolean): Promise<Result> 
   if (error) return { ok: false, error: "generic" };
   revalidatePath("/partner");
   return { ok: true };
+}
+
+export async function nudgePartner(): Promise<Result<NudgeResult>> {
+  const { uid } = await client();
+  if (!uid) return { ok: false, error: "not_signed_in" };
+  try {
+    return { ok: true, value: await sendNudge(uid) };
+  } catch {
+    return { ok: false, error: "generic" };
+  }
 }

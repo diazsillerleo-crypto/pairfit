@@ -1,9 +1,10 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import { localDate } from "@/engine/calendar";
 import { findPrs, updateBests, type PrHit, type SetForRecord } from "@/engine/records";
 import { computeStreak } from "@/engine/streak";
 import { loadSpecFor } from "@/engine/loadspec";
 import { keysForDeletedWorkout, prEvent, streakEvents, workoutEvent, type ExerciseInfo, type NewFeedEvent } from "@/lib/feed";
+import { notifyFeedEvents, type NewEventRow } from "@/lib/notify";
 import { lookupFor } from "@/lib/plan";
 import { loadUserData } from "@/lib/profile";
 import { createClient } from "@/lib/supabase/server";
@@ -153,11 +154,19 @@ export async function POST(request: Request) {
 
   if (events.length) {
     // Same dedupe key = same event, so a re-sent batch never posts twice.
-    const { error: ee } = await supabase.from("feed_events").upsert(
-      events.map((e) => ({ actor_id: uid, type: e.type, category: e.category, payload: e.payload, dedupe_key: e.dedupeKey })),
-      { onConflict: "actor_id,dedupe_key", ignoreDuplicates: true },
-    );
+    const { data: inserted, error: ee } = await supabase
+      .from("feed_events")
+      .upsert(
+        events.map((e) => ({ actor_id: uid, type: e.type, category: e.category, payload: e.payload, dedupe_key: e.dedupeKey })),
+        { onConflict: "actor_id,dedupe_key", ignoreDuplicates: true },
+      )
+      .select("id, type, category, payload"); // only rows that are new
     if (ee) return fail(ee);
+    const fresh = (inserted ?? []) as NewEventRow[];
+    if (fresh.length) {
+      // Push to the partner after replying, so the phone isn't kept waiting.
+      after(() => notifyFeedEvents(uid, fresh).catch((e) => console.error("notifyFeedEvents", e)));
+    }
   }
 
   return NextResponse.json({ ok: true, prs, streak });
