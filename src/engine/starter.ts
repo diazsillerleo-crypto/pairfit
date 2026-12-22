@@ -52,12 +52,9 @@ export function buildStarterPlan(input: StarterInput): StarterPlan {
   const { split, routine, lookup } = input;
   if (routine && routine.days.some((d) => d.exercises.length)) {
     const days = routine.days.filter((d) => d.exercises.length);
-    const fallbackDays = assignDays(days.length, split.weekdays);
-    const used = new Set<number>();
+    const schedule = routineWeekdays(routine, split.weekdays);
     const sessions = days.map((d, i) => {
-      let weekday = d.weekday ?? null;
-      if (weekday === null || used.has(weekday)) weekday = fallbackDays.find((w) => !used.has(w)) ?? fallbackDays[i];
-      used.add(weekday);
+      const weekday = schedule[i];
       return {
         name: d.name || `Day ${i + 1}`,
         weekday,
@@ -123,6 +120,30 @@ function doable(id: string, owned: Set<string>, lookup: (id: string) => Exercise
     if (alt && canDo(alt, owned)) return s;
   }
   return null;
+}
+
+/**
+ * The weekday each routine day (with exercises) lands on: the day you picked,
+ * or a free training day if you left it blank or picked one twice.
+ */
+function routineWeekdays(routine: Routine, splitWeekdays: number[]): number[] {
+  const days = routine.days.filter((d) => d.exercises.length);
+  const fallbackDays = assignDays(days.length, splitWeekdays);
+  const used = new Set<number>();
+  return days.map((d, i) => {
+    let weekday = d.weekday ?? null;
+    if (weekday === null || used.has(weekday)) weekday = fallbackDays.find((w) => !used.has(w)) ?? fallbackDays[i];
+    used.add(weekday);
+    return weekday;
+  });
+}
+
+/** Your routine's week as the starter plan will save it (Monday first), for the review screen. */
+export function routineSchedule(routine: Routine | null, splitWeekdays: number[]): { name: string; weekday: number }[] {
+  if (!routine) return [];
+  const days = routine.days.filter((d) => d.exercises.length);
+  const wd = routineWeekdays(routine, splitWeekdays);
+  return days.map((d, i) => ({ name: d.name || `Day ${i + 1}`, weekday: wd[i] })).sort((a, b) => order(a.weekday) - order(b.weekday));
 }
 
 /** Spread n sessions over the chosen weekdays (or Mon/Tue/Thu/Fri… if there are none). */

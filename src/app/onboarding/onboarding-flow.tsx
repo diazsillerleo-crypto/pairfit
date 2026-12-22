@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { allowedGoals, isLowBmi } from "@/engine/nutrition";
 import type { UserData } from "@/lib/profile";
 import { splitFor, targetsFor } from "@/lib/coach";
+import { routineSchedule } from "@/engine/starter";
 import { BasicsStep } from "./steps/basics";
 import { TrainingStep } from "./steps/training";
 import { ScheduleStep } from "./steps/schedule";
@@ -119,6 +120,15 @@ export function OnboardingFlow({ data, initialStep, returnTo }: { data: UserData
         />
       );
     default:
-      return <ReviewStep onBack={() => go(7)} split={splitFor(p)} targets={targetsFor(p, data.weightKg)} returnTo={returnTo} />;
+      const split = splitFor(p);
+      return (
+        <ReviewStep
+          onBack={() => go(7)}
+          split={split}
+          routineDays={routineSchedule(data.routine, split?.weekdays ?? [])}
+          targets={targetsFor(p, data.weightKg)}
+          returnTo={returnTo}
+        />
+      );
   }
 }
