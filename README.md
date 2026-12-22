@@ -8,10 +8,10 @@ The full plan is in [PLAN.md](PLAN.md). The app is built one milestone at a time
 | Milestone | Status |
 |---|---|
 | M1 Scaffold, auth, PWA install flow, themes | ✅ |
-| M2 Profile, training setups, rules engine | ⏳ |
-| M3 Exercise library, logging, offline | |
-| M4 Pairing, sharing, partner feed | |
-| M5 Web push and scheduled jobs | |
+| M2 Profile, training setups, rules engine | ✅ |
+| M3 Exercise library, logging, offline | ✅ |
+| M4 Pairing, sharing, partner feed | ✅ |
+| M5 Web push and scheduled jobs | ✅ |
 | M6 Claude plan generation | |
 | M7 Nutrition and check-ins | |
 | M8 Progress, export/delete, polish | |
@@ -74,6 +74,28 @@ Never commit `.env.local`; it is git-ignored.
 5. Notifications (from M5): **Settings → Notifications → Enable notifications**, then allow. This only works from the Home Screen icon on iOS 16.4 or later.
 
 The app also has an in-app guide at `/install`.
+
+### 5. Turn on push notifications and the 15-minute job
+
+Pushes need three secrets in Vercel, and the database needs to know where to call the app.
+
+1. In Terminal, in the `pairfit` folder, run `npx web-push generate-vapid-keys`. It prints a **Public Key** and a **Private Key**.
+2. Run `openssl rand -hex 32`. That long line is your **cron secret**.
+3. Vercel → your project → **Settings → Environment Variables**. Add:
+   - `NEXT_PUBLIC_VAPID_PUBLIC_KEY` = the Public Key
+   - `VAPID_PRIVATE_KEY` = the Private Key
+   - `CRON_SECRET` = the cron secret
+   - optional: `VAPID_SUBJECT` = `mailto:` plus your email (defaults to the app's address)
+   Then **Deployments → ⋯ on the latest → Redeploy**.
+4. Supabase → **SQL Editor → New query**. Paste this, put in your Vercel URL and the cron secret, and click **Run**:
+   ```sql
+   select vault.create_secret('https://YOUR-APP.vercel.app', 'pairfit_app_url');
+   select vault.create_secret('PASTE-THE-CRON-SECRET', 'pairfit_cron_secret');
+   ```
+   The secrets are stored encrypted in Supabase Vault, never in the code.
+5. Check: Supabase → **Integrations → Cron** shows `pairfit-tick` every 15 minutes, and its history turns **Succeeded** within 15 minutes. In the app: **Settings → Notifications → Enable notifications**, then **Send a test notification**.
+
+What it sends: your partner's workouts, PRs, streaks, reactions and comments (only what they share); a reminder on planned days at your chosen time if you haven't trained; one kind nudge the morning after a missed planned day; a Sunday 18:00 summary; and the partner's Nudge button (once a day). Nothing buzzes during quiet hours (default 22:00–07:00); partner updates wait until they end. Each person can change all of this in Settings.
 
 ---
 
