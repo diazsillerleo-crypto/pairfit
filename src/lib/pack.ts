@@ -62,10 +62,11 @@ export async function buildPack(data: UserData, plan: ActivePlan): Promise<Pack>
     supabase
       .from("workout_sets")
       .select("exercise_id, load_kg, reps, rir, set_index, workout_id, logged_at, workouts!inner(local_date, finished_at)")
+      .eq("user_id", data.profile.id) // the partner's shared rows are readable too
       .not("workouts.finished_at", "is", null)
       .order("logged_at", { ascending: false })
       .limit(5000),
-    supabase.from("workouts").select("local_date").not("finished_at", "is", null).order("local_date", { ascending: false }).limit(400),
+    supabase.from("workouts").select("local_date").eq("user_id", data.profile.id).not("finished_at", "is", null).order("local_date", { ascending: false }).limit(400),
   ]);
 
   const last: Pack["last"] = {};

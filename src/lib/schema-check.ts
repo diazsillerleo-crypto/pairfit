@@ -13,5 +13,8 @@ export async function onboardingState(): Promise<"outdated" | "onboarded" | "nee
     throw error;
   }
   if (!data) return "no_profile";
+  // Milestone 4 tables (pairing and the partner feed).
+  const m4 = await supabase.from("share_settings").select("user_id").limit(1);
+  if (m4.error && ["42703", "42P01", "42501", "PGRST204", "PGRST205"].includes(m4.error.code ?? "")) return "outdated";
   return data.onboarded_at ? "onboarded" : "needs_onboarding";
 }
