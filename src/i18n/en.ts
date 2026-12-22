@@ -236,6 +236,8 @@ export const en = {
       title: "All set",
       intro: "Here's what the app will work with. You can change anything later in Settings.",
       split: "Your split",
+      yourRoutine: "Your week",
+      routineKept: "From your routine: same days, same exercises. Your plan starts from this.",
       nutrition: "Daily targets",
       finish: "Start using PairFit",
     },

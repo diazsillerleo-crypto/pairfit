@@ -1,3 +1,4 @@
+import { buildStarterPlan, routineSchedule } from "./starter";
 import { describe, expect, it } from "vitest";
 import { LIBRARY, LIBRARY_BY_ID, availableExercises, canDo } from "./library";
 import { TEMPLATES } from "./templates";
@@ -190,5 +191,33 @@ describe("double progression", () => {
     expect(snapLoad(7, speediance)).toBe(8);
     expect(snapLoad(23.7, plates, "down")).toBe(22.5);
     expect(snapLoad(0.3, { min: 0, step: 0.5 })).toBe(0.5);
+  });
+});
+
+describe("routineSchedule (review screen = saved plan)", () => {
+  const ex = [{ exerciseId: "pull_up", sets: 3, repMin: 6, repMax: 10, rir: 2, load: null }];
+  const leo = {
+    days: [
+      { name: "Upper", weekday: 1, exercises: ex },
+      { name: "Lower", weekday: 2, exercises: ex },
+      { name: "Push", weekday: 3, exercises: ex },
+      { name: "Pull", weekday: 4, exercises: ex },
+      { name: "Legs", weekday: 5, exercises: ex },
+    ],
+  };
+  it("keeps a 5-day routine on its own days, even when the split would pick others", () => {
+    expect(routineSchedule(leo as never, [1, 2, 4, 5])).toEqual([
+      { name: "Upper", weekday: 1 },
+      { name: "Lower", weekday: 2 },
+      { name: "Push", weekday: 3 },
+      { name: "Pull", weekday: 4 },
+      { name: "Legs", weekday: 5 },
+    ]);
+  });
+  it("matches what the starter plan saves", () => {
+    const split = { kind: "upper_lower_plus", sessionsPerWeek: 4, sessionNames: [], weekdays: [1, 2, 4, 5], notes: [] };
+    const plan = buildStarterPlan({ split: split as never, routine: leo as never, template: { sessions: [] } as never, owned: [], lookup: () => undefined });
+    expect(plan.sessions.map((s) => ({ name: s.name, weekday: s.weekday }))).toEqual(routineSchedule(leo as never, split.weekdays));
+    expect(plan.sessions.every((s) => s.exercises[0].exerciseId === "pull_up")).toBe(true);
   });
 });

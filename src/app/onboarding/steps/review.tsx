@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { NutritionCard } from "@/components/coach/nutrition-card";
-import { SplitCard } from "@/components/coach/split-card";
+import { RoutineWeekCard, SplitCard } from "@/components/coach/split-card";
 import type { NutritionTargets } from "@/engine/nutrition";
 import type { SplitChoice } from "@/engine/split";
 import { t } from "@/i18n";
@@ -13,11 +13,13 @@ import { useSave } from "../use-save";
 export function ReviewStep({
   onBack,
   split,
+  routineDays,
   targets,
   returnTo,
 }: {
   onBack: () => void;
   split: SplitChoice | null;
+  routineDays: { name: string; weekday: number }[];
   targets: NutritionTargets | null;
   returnTo: string;
 }) {
@@ -34,7 +36,7 @@ export function ReviewStep({
       error={error}
       onNext={() => save(finishOnboarding, () => router.replace(returnTo))}
     >
-      {split && <SplitCard split={split} />}
+      {routineDays.length ? <RoutineWeekCard days={routineDays} /> : split && <SplitCard split={split} />}
       {targets && <NutritionCard n={targets} />}
     </StepShell>
   );
