@@ -19,5 +19,8 @@ export async function onboardingState(): Promise<"outdated" | "onboarded" | "nee
   // Milestone 5 (notifications).
   const m5 = await supabase.from("push_subscriptions").select("id").limit(1);
   if (m5.error && ["42703", "42P01", "42501", "PGRST204", "PGRST205"].includes(m5.error.code ?? "")) return "outdated";
+  // Milestone 6 (plan coach).
+  const m6 = await supabase.from("plan_preferences").select("user_id").limit(1);
+  if (m6.error && ["42703", "42P01", "42501", "PGRST204", "PGRST205"].includes(m6.error.code ?? "")) return "outdated";
   return data.onboarded_at ? "onboarded" : "needs_onboarding";
 }
