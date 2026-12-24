@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Pencil, Sparkles } from "lucide-react";
+import { ClipboardPaste, Pencil, Sparkles } from "lucide-react";
 import { Card, CardText, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
@@ -26,7 +26,7 @@ export default async function PlanPage() {
   const [plan, draft] = await Promise.all([loadActivePlan(), loadDraft()]);
   const hasDraft = Boolean(draft);
   const lookup = lookupFor(data);
-  const week = plan ? blockWeek(plan.blockStart, localDate(new Date(), data.profile.timezone)) : 1;
+  const week = plan ? blockWeek(plan.blockStart, localDate(new Date(), data.profile.timezone), data.pauses) : 1;
   const phase = phaseForWeek(week);
   return (
     <>
@@ -36,7 +36,9 @@ export default async function PlanPage() {
           {plan
             ? plan.source === "ai"
               ? t("plan.aiNote")
-              : t("plan.starterNote", { basis: plan.basis === "routine" ? t("plan.basisRoutine") : t("plan.basisTemplate") })
+              : plan.basis === "routine" && data.routine?.mode === "keep_as_is"
+                ? t("plan.pastedNote")
+                : t("plan.starterNote", { basis: plan.basis === "routine" ? t("plan.basisRoutine") : t("plan.basisTemplate") })
             : t("plan.previewNote")}
         </CardText>
         {split && (
@@ -47,6 +49,12 @@ export default async function PlanPage() {
             </Link>
           </Button>
         )}
+        <Button asChild variant="ghost" block className="mt-2">
+          <Link href="/plan/import" data-testid="plan-import-link">
+            <ClipboardPaste aria-hidden className="h-5 w-5" />
+            {t("routineImport.cta")}
+          </Link>
+        </Button>
       </Card>
       {plan ? (
         <>

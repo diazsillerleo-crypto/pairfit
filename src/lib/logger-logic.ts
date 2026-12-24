@@ -18,7 +18,7 @@ export function newWorkout(pack: Pack, session: PackSession, now: Date, id: stri
     sessionId: session.id,
     sessionName: session.name,
     localDate: today,
-    blockWeek: blockWeek(pack.blockStart, today),
+    blockWeek: blockWeek(pack.blockStart, today, pack.pauses),
     startedAt: now.toISOString(),
     finishedAt: null,
     swaps: {},
@@ -118,6 +118,7 @@ export function finishWorkout(pack: Pack, w: LocalWorkout, now: Date): { workout
     pack.sessions.map((s) => s.weekday),
     nextPack.workoutDates,
     localDate(now, pack.timezone),
+    pack.pauses,
   );
   const summary: WorkoutSummary = {
     durationS,

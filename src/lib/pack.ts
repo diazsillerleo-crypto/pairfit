@@ -104,6 +104,7 @@ export async function buildPack(data: UserData, plan: ActivePlan): Promise<Pack>
     last,
     bests: updateBests({}, all),
     workoutDates: [...new Set((workoutRows ?? []).map((w) => w.local_date as string))],
+    pauses: data.pauses,
     savedAt: new Date().toISOString(),
   };
 }

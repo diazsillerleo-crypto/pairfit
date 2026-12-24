@@ -21,7 +21,17 @@ export function daysBetween(from: string, to: string): number {
 }
 
 /** Week 1–12 of the block that started on blockStart (later weeks stay at 12 until a new block). */
-export function blockWeek(blockStart: string, today: string): number {
-  const d = daysBetween(blockStart, today);
+export function blockWeek(blockStart: string, today: string, paused: readonly { from: string; to: string | null }[] = []): number {
+  // Paused days don't move the block on (the week stays where you left it).
+  let d = daysBetween(blockStart, today);
+  if (d > 0) {
+    const last = addDays(today, -1);
+    for (const p of paused) {
+      const a = p.from > blockStart ? p.from : blockStart;
+      const end = p.to ?? last;
+      const b = end < last ? end : last;
+      if (a <= b) d -= daysBetween(a, b) + 1;
+    }
+  }
   return Math.min(12, Math.max(1, Math.floor(d / 7) + 1));
 }

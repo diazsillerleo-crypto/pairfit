@@ -2,6 +2,7 @@
  * When to send which push, as pure functions (no database, no clock) so the
  * rules are unit-tested. Times are the recipient's own, in their time zone.
  */
+import { isPaused, type Pause } from "@/engine/pauses";
 import { addDays, localDate, weekdayOf } from "@/engine/calendar";
 
 export interface NotifyPrefs {
@@ -95,6 +96,8 @@ export interface DayFacts {
   planStart: string | null;
   /** Local dates with a finished workout. */
   doneDates: Set<string>;
+  /** Breaks: no reminders, nudges or summaries for these days. */
+  paused?: Pause[];
 }
 
 export interface Due {
@@ -109,8 +112,10 @@ export function scheduledDue(userId: string, now: Date, prefs: NotifyPrefs, fact
   const c = localClock(now, prefs.timezone);
   if (inQuietHours(c.minutes, prefs.quietStart, prefs.quietEnd)) return [];
   const out: Due[] = [];
+  const paused = facts.paused ?? [];
+  if (isPaused(c.date, paused)) return [];
   const planned = (d: string) =>
-    facts.planStart !== null && d >= facts.planStart && facts.plannedWeekdays.includes(weekdayOf(d));
+    facts.planStart !== null && d >= facts.planStart && facts.plannedWeekdays.includes(weekdayOf(d)) && !isPaused(d, paused);
 
   // Training-day reminder at the chosen time, unless already trained today.
   const rt = minutesOf(prefs.reminderTime);
@@ -137,7 +142,7 @@ export function weekCounts(sunday: string, facts: DayFacts): { planned: number; 
   let done = 0;
   for (let i = 6; i >= 0; i--) {
     const d = addDays(sunday, -i);
-    if (facts.planStart !== null && d >= facts.planStart && facts.plannedWeekdays.includes(weekdayOf(d))) planned++;
+    if (facts.planStart !== null && d >= facts.planStart && facts.plannedWeekdays.includes(weekdayOf(d)) && !isPaused(d, facts.paused ?? [])) planned++;
     if (facts.doneDates.has(d)) done++;
   }
   return { planned, done };

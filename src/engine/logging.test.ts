@@ -6,6 +6,7 @@ import { bestKey, e1rm, findPrs, updateBests } from "./records";
 import { chooseSplit } from "./split";
 import { buildStarterPlan } from "./starter";
 import { computeStreak } from "./streak";
+import { isPaused, pausedDaysBetween, resumeEnd } from "./pauses";
 import { TEMPLATES } from "./templates";
 
 const lookup = (id: string) => LIBRARY_BY_ID[id];
@@ -155,5 +156,34 @@ describe("starter plan", () => {
       ["Pull", 4],
     ]);
     expect(plan.sessions[0].exercises[0]).toMatchObject({ sets: [4, 4, 4, 4], startLoad: 70, repMin: 6 });
+  });
+});
+
+describe("pauses", () => {
+  // Mon/Wed/Fri plan.
+  const plan = [1, 3, 5];
+  it("planned days in a break are skipped, not missed", () => {
+    // Trained Mon 7, Wed 9, Fri 11 Dec; break 14–20 Dec; back Mon 21.
+    const dates = ["2026-12-07", "2026-12-09", "2026-12-11", "2026-12-21"];
+    expect(computeStreak(plan, dates, "2026-12-21").current).toBe(1);
+    expect(computeStreak(plan, dates, "2026-12-21", [{ from: "2026-12-14", to: "2026-12-20" }]).current).toBe(4);
+    // Still on the break (open): the streak holds at 3.
+    expect(computeStreak(plan, dates.slice(0, 3), "2026-12-18", [{ from: "2026-12-14", to: null }]).current).toBe(3);
+  });
+  it("a day missed before the break can't be made up after it", () => {
+    const dates = ["2026-12-07", "2026-12-09", "2026-12-21"]; // missed Fri 11
+    expect(computeStreak(plan, dates, "2026-12-21", [{ from: "2026-12-12", to: "2026-12-20" }]).current).toBe(1);
+  });
+  it("the plan week stays put during a break", () => {
+    expect(blockWeek("2026-12-07", "2026-12-21")).toBe(3);
+    expect(blockWeek("2026-12-07", "2026-12-21", [{ from: "2026-12-14", to: "2026-12-20" }])).toBe(2);
+    expect(blockWeek("2026-12-07", "2026-12-30", [{ from: "2026-12-14", to: null }])).toBe(2);
+    expect(blockWeek("2027-01-04", "2026-12-30", [{ from: "2026-12-21", to: null }])).toBe(1);
+  });
+  it("counts paused days and where a resume ends", () => {
+    expect(pausedDaysBetween("2026-12-01", "2026-12-31", [{ from: "2026-12-24", to: "2027-01-03" }])).toBe(8);
+    expect(resumeEnd({ from: "2026-12-21", to: null }, "2027-01-05")).toBe("2027-01-04");
+    expect(resumeEnd({ from: "2027-01-05", to: null }, "2027-01-05")).toBeNull();
+    expect(isPaused("2026-12-25", [{ from: "2026-12-21", to: null }])).toBe(true);
   });
 });

@@ -135,3 +135,23 @@ describe("push wording", () => {
     expect(weeklyText({ planned: 0, done: 1 }, { who: "Ana", done: 3 }).body).toBe("1 workout this week. Ana logged 3. Nice work. Enjoy your Sunday.");
   });
 });
+
+describe("breaks", () => {
+  it("no reminder, missed-day nudge or summary during a break, nor for paused days after it", async () => {
+    const { scheduledDue, DEFAULT_PREFS } = await import("./notify-rules");
+    const prefs = { ...DEFAULT_PREFS, timezone: "America/Monterrey", remindersOn: true, nudgesMuted: false };
+    const facts = { plannedWeekdays: [1, 2, 3, 4, 5], planStart: "2026-12-01", doneDates: new Set<string>() };
+    // Monday 28 Dec 18:10 local = 00:10 UTC Tue.
+    const mon1810 = new Date("2026-12-29T00:10:00Z");
+    expect(scheduledDue("u", mon1810, prefs, facts).map((d) => d.kind)).toContain("reminder");
+    expect(scheduledDue("u", mon1810, prefs, { ...facts, paused: [{ from: "2026-12-21", to: null }] })).toEqual([]);
+    // Sunday 27 Dec 19:00 local: the weekly summary is skipped too.
+    const sun = new Date("2026-12-28T01:00:00Z");
+    expect(scheduledDue("u", sun, prefs, facts).map((d) => d.kind)).toContain("weekly");
+    expect(scheduledDue("u", sun, prefs, { ...facts, paused: [{ from: "2026-12-21", to: null }] })).toEqual([]);
+    // Resumed Tue 5 Jan (break ended Mon 4 Jan): no missed-day nudge for Monday the next morning.
+    const tue9 = new Date("2027-01-05T15:00:00Z");
+    expect(scheduledDue("u", tue9, prefs, facts).map((d) => d.kind)).toContain("missed_day");
+    expect(scheduledDue("u", tue9, prefs, { ...facts, paused: [{ from: "2026-12-21", to: "2027-01-04" }] }).map((d) => d.kind)).not.toContain("missed_day");
+  });
+});

@@ -10,6 +10,8 @@ import type { UserData } from "@/lib/profile";
 /** Plan generations per person per day (cost guardrail). */
 export const DAILY_PLAN_LIMIT = 5;
 
+type AiKind = "plan" | "routine_text";
+
 export type StoredChange = PlanChange & { confirmed?: boolean };
 
 export interface Draft {
@@ -45,17 +47,17 @@ export async function savePreferences(uid: string, p: PlanPreferences): Promise<
 }
 
 /** How many plan generations were started today (the person's local day). */
-export async function plansToday(timeZone: string): Promise<number> {
+export async function plansToday(timeZone: string, kind: AiKind = "plan"): Promise<number> {
   const supabase = await createClient();
   const since = new Date(Date.now() - 36 * 3600_000).toISOString();
-  const { data } = await supabase.from("ai_calls").select("created_at").eq("kind", "plan").gte("created_at", since);
+  const { data } = await supabase.from("ai_calls").select("created_at").eq("kind", kind).gte("created_at", since);
   const today = localDate(new Date(), timeZone);
   return (data ?? []).filter((r) => localDate(new Date(r.created_at), timeZone) === today).length;
 }
 
-export async function logAiCall(uid: string, ok: boolean) {
+export async function logAiCall(uid: string, ok: boolean, kind: AiKind = "plan") {
   const supabase = await createClient();
-  await supabase.from("ai_calls").insert({ user_id: uid, kind: "plan", ok });
+  await supabase.from("ai_calls").insert({ user_id: uid, kind, ok });
 }
 
 export async function loadDraft(): Promise<Draft | null> {
@@ -121,10 +123,23 @@ export async function saveDraft(
     .select("id")
     .single();
   if (error || !row) throw error ?? new Error("draft_insert_failed");
-  for (const [i, s] of plan.sessions.entries()) {
+  await insertSessions(uid, row.id, plan.sessions, loads, lookup);
+}
+
+type SessionIn = { name: string; weekday: number; exercises: { exerciseId: string; sets: number[]; repMin: number; repMax: number; reason?: string }[] };
+
+async function insertSessions(
+  uid: string,
+  planId: string,
+  sessions: SessionIn[],
+  loads: Map<string, number>,
+  lookup: (id: string) => Exercise | undefined,
+) {
+  const supabase = await createClient();
+  for (const [i, s] of sessions.entries()) {
     const { data: srow, error: se } = await supabase
       .from("plan_sessions")
-      .insert({ plan_id: row.id, user_id: uid, name: s.name, weekday: s.weekday, position: i })
+      .insert({ plan_id: planId, user_id: uid, name: s.name, weekday: s.weekday, position: i })
       .select("id")
       .single();
     if (se || !srow) throw se ?? new Error("session_insert_failed");
@@ -149,6 +164,81 @@ export async function saveDraft(
 export async function updateDraftChanges(draftId: string, changes: StoredChange[]) {
   const supabase = await createClient();
   await supabase.from("plans").update({ changes }).eq("id", draftId).eq("status", "draft");
+}
+
+const mondayOf = (date: string) => addDays(date, -((weekdayOf(date) + 6) % 7));
+
+/**
+ * Your own routine, exactly as written, becomes your routine and your plan:
+ * same days, exercises, sets and reps in every week of a new 12-week block
+ * that starts on the Monday of the week you begin. Loads you already logged
+ * in your routine carry over.
+ */
+export async function adoptRoutinePlan(
+  data: UserData,
+  days: { name: string; weekday: number; exercises: { exerciseId: string; sets: number; repMin: number; repMax: number }[] }[],
+  startDate: string,
+  lookup: (id: string) => Exercise | undefined,
+): Promise<boolean> {
+  const supabase = await createClient();
+  const uid = data.profile.id;
+  const loads = new Map<string, number>();
+  for (const d of data.routine?.days ?? []) for (const e of d.exercises) if (e.load != null) loads.set(e.exerciseId, e.load);
+  const sorted = [...days].sort((a, b) => ((a.weekday + 6) % 7) - ((b.weekday + 6) % 7));
+  const r = await supabase.from("baseline_routines").upsert({
+    user_id: uid,
+    source: "pasted",
+    mode: "keep_as_is",
+    body: {
+      days: sorted.map((d) => ({
+        name: d.name,
+        weekday: d.weekday,
+        exercises: d.exercises.map((e) => ({ ...e, rir: null, load: loads.get(e.exerciseId) ?? null })),
+      })),
+    },
+    updated_at: new Date().toISOString(),
+  });
+  if (r.error) return false;
+  const { data: current } = await supabase.from("plans").select("id, version").eq("status", "active").maybeSingle();
+  const { data: last } = await supabase.from("plans").select("version").order("version", { ascending: false }).limit(1).maybeSingle();
+  // Built aside first (archived), so a failure halfway never leaves you without a plan.
+  const { data: row, error } = await supabase
+    .from("plans")
+    .insert({
+      user_id: uid,
+      version: Math.max(current?.version ?? 0, last?.version ?? 0) + 1,
+      status: "archived",
+      source: "rules",
+      basis: "routine",
+      block_start: mondayOf(startDate),
+      summary: null,
+      changes: [],
+    })
+    .select("id")
+    .single();
+  if (error || !row) return false;
+  try {
+    await insertSessions(
+      uid,
+      row.id,
+      sorted.map((d) => ({ ...d, exercises: d.exercises.map((e) => ({ ...e, sets: [e.sets, e.sets, e.sets, e.sets] })) })),
+      loads,
+      lookup,
+    );
+  } catch {
+    await supabase.from("plans").delete().eq("id", row.id);
+    return false;
+  }
+  if (current) {
+    const a = await supabase.from("plans").update({ status: "archived" }).eq("id", current.id);
+    if (a.error) return false;
+  }
+  const act = await supabase.from("plans").update({ status: "active", accepted_at: new Date().toISOString() }).eq("id", row.id);
+  if (act.error) {
+    if (current) await supabase.from("plans").update({ status: "active" }).eq("id", current.id);
+    return false;
+  }
+  return true;
 }
 
 /** Accept: the draft becomes the active plan and a new 12-week block starts this Monday. */
