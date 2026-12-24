@@ -12,7 +12,7 @@ The full plan is in [PLAN.md](PLAN.md). The app is built one milestone at a time
 | M3 Exercise library, logging, offline | ✅ |
 | M4 Pairing, sharing, partner feed | ✅ |
 | M5 Web push and scheduled jobs | ✅ |
-| M6 Claude plan generation | |
+| M6 Claude plan generation | ✅ |
 | M7 Nutrition and check-ins | |
 | M8 Progress, export/delete, polish | |
 
@@ -52,7 +52,7 @@ Copy `.env.example` to `.env.local` for local development and fill it in. The sa
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase Publishable key |
 | `SUPABASE_SECRET_KEY` | Supabase Secret key (server only) |
 | `ALLOWED_EMAILS` | Your two emails, comma separated |
-| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | Added in M6 |
+| `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` | Anthropic Console API key (server only); model is optional |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `CRON_SECRET` | Added in M5 |
 
 Never commit `.env.local`; it is git-ignored.
@@ -96,6 +96,14 @@ Pushes need three secrets in Vercel, and the database needs to know where to cal
 5. Check: Supabase → **Integrations → Cron** shows `pairfit-tick` every 15 minutes, and its history turns **Succeeded** within 15 minutes. In the app: **Settings → Notifications → Enable notifications**, then **Send a test notification**.
 
 What it sends: your partner's workouts, PRs, streaks, reactions and comments (only what they share); a reminder on planned days at your chosen time if you haven't trained; one kind nudge the morning after a missed planned day; a Sunday 18:00 summary; and the partner's Nudge button (once a day). Nothing buzzes during quiet hours (default 22:00–07:00); partner updates wait until they end. Each person can change all of this in Settings.
+
+### 6. Turn on the plan coach
+
+1. Go to [console.anthropic.com](https://console.anthropic.com), sign in, open **API keys → Create key**, and copy it. Add a few dollars of credit under **Billing** (one plan costs a few cents).
+2. Vercel → your project → **Settings → Environment Variables** → add `ANTHROPIC_API_KEY` = that key. Then **Deployments → ⋯ → Redeploy**.
+3. In the app: **Plan → Build my plan with the coach**. Pick the exercises that must always stay, tap **Build my plan**, review the changes (answer "Is this at your gym?" for anything new), then **Accept this plan**.
+
+The coach chooses exercises, sets and reps; the app checks every number against the training rules (fixed days, locked exercises, set and rep limits, weekly volume, session length) and asks the coach to fix anything that breaks them, up to 3 tries. Each person gets 5 builds a day.
 
 ---
 

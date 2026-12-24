@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Pencil } from "lucide-react";
+import { Pencil, Sparkles } from "lucide-react";
 import { Card, CardText, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/page-header";
@@ -10,6 +10,7 @@ import { SplitCard } from "@/components/coach/split-card";
 import { RoutineAuditCard } from "@/components/coach/routine-audit-card";
 import { loadUserData } from "@/lib/profile";
 import { loadActivePlan, lookupFor } from "@/lib/plan";
+import { loadDraft } from "@/lib/coach-store";
 import { blockWeek, localDate } from "@/engine/calendar";
 import { phaseForWeek } from "@/engine/phases";
 import { splitFor, targetsFor } from "@/lib/coach";
@@ -22,7 +23,8 @@ export default async function PlanPage() {
   if (!data) redirect("/login");
   const split = splitFor(data.profile);
   const targets = targetsFor(data.profile, data.weightKg);
-  const plan = await loadActivePlan();
+  const [plan, draft] = await Promise.all([loadActivePlan(), loadDraft()]);
+  const hasDraft = Boolean(draft);
   const lookup = lookupFor(data);
   const week = plan ? blockWeek(plan.blockStart, localDate(new Date(), data.profile.timezone)) : 1;
   const phase = phaseForWeek(week);
@@ -32,9 +34,19 @@ export default async function PlanPage() {
       <Card className="animate-fade-up">
         <CardText>
           {plan
-            ? t("plan.starterNote", { basis: plan.basis === "routine" ? t("plan.basisRoutine") : t("plan.basisTemplate") })
+            ? plan.source === "ai"
+              ? t("plan.aiNote")
+              : t("plan.starterNote", { basis: plan.basis === "routine" ? t("plan.basisRoutine") : t("plan.basisTemplate") })
             : t("plan.previewNote")}
         </CardText>
+        {split && (
+          <Button asChild variant={hasDraft ? "primary" : "secondary"} block className="mt-4">
+            <Link href="/plan/coach">
+              <Sparkles aria-hidden className="h-5 w-5" />
+              {hasDraft ? t("plan.reviewDraft") : plan?.source === "ai" ? t("plan.coachRebuild") : t("plan.coachCta")}
+            </Link>
+          </Button>
+        )}
       </Card>
       {plan ? (
         <>
