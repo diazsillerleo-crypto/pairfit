@@ -15,6 +15,10 @@ import { NotificationSettings, type NotifyPrefsView } from "@/components/notific
 import { createClient } from "@/lib/supabase/server";
 import { serverEnv } from "@/lib/server-env";
 import { DEFAULT_PREFS } from "@/lib/notify-rules";
+import { PauseControl } from "@/components/pause-control";
+import { addDays, localDate } from "@/engine/calendar";
+import { openPause, PAUSE_BACKDATE_DAYS } from "@/engine/pauses";
+import { loadUserData } from "@/lib/profile";
 import { t } from "@/i18n";
 
 export const metadata: Metadata = { title: t("nav.settings") };
@@ -22,7 +26,8 @@ export const metadata: Metadata = { title: t("nav.settings") };
 export default async function SettingsPage() {
   const user = await getCurrentUser();
   const theme = decodeTheme((await cookies()).get(THEME_COOKIE)?.value);
-  const [sharing, partner, notify] = await Promise.all([loadShareSettings(), loadPartnerState({ feed: false }), loadNotifyPrefs()]);
+  const [sharing, partner, notify, data] = await Promise.all([loadShareSettings(), loadPartnerState({ feed: false }), loadNotifyPrefs(), loadUserData()]);
+  const today = localDate(new Date(), data?.profile.timezone ?? "America/Monterrey");
   return (
     <>
       <PageHeader title={t("settings.title")} />
@@ -45,6 +50,12 @@ export default async function SettingsPage() {
         <CardTitle className="mb-3">{t("settings.notifications")}</CardTitle>
         <NotificationSettings vapidPublicKey={serverEnv.vapid?.publicKey ?? null} initial={notify} />
       </Card>
+      {data && (
+        <Card data-testid="pause-card">
+          <CardTitle className="mb-2">{t("pause.title")}</CardTitle>
+          <PauseControl pausedSince={openPause(data.pauses)?.from ?? null} today={today} earliest={addDays(today, -PAUSE_BACKDATE_DAYS)} />
+        </Card>
+      )}
       <Card>
         <CardTitle className="mb-1">{t("settings.account")}</CardTitle>
         <CardText className="mb-4">{t("settings.signedInAs", { email: user?.email ?? "" })}</CardText>

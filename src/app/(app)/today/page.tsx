@@ -15,6 +15,8 @@ import type { Exercise } from "@/engine/types";
 import { buildPack } from "@/lib/pack";
 import { buildAndSaveStarterPlan, loadActivePlan, lookupFor, type PlanSessionRow } from "@/lib/plan";
 import { loadUserData } from "@/lib/profile";
+import { PauseControl } from "@/components/pause-control";
+import { openPause } from "@/engine/pauses";
 import { t } from "@/i18n";
 
 export const metadata: Metadata = { title: t("nav.today") };
@@ -45,7 +47,7 @@ export default async function TodayPage() {
   const lookup = lookupFor(data);
   const today = localDate(new Date(), data.profile.timezone);
   const wd = weekdayOf(today);
-  const week = blockWeek(plan.blockStart, today);
+  const week = blockWeek(plan.blockStart, today, data.pauses);
   const phase = phaseForWeek(week);
   const todays = plan.sessions.find((s) => s.weekday === wd) ?? null;
   const ahead = (s: PlanSessionRow) => (s.weekday - wd + 7) % 7 || 7;
@@ -55,7 +57,9 @@ export default async function TodayPage() {
     plan.sessions.map((s) => s.weekday),
     pack.workoutDates,
     today,
+    data.pauses,
   );
+  const paused = openPause(data.pauses);
   const minutes = (s: PlanSessionRow) =>
     estimateMinutes(
       s.exercises.flatMap((e) => {
@@ -68,6 +72,11 @@ export default async function TodayPage() {
     <>
       <PageHeader title={t("nav.today")} subtitle={t("today.week", { week })} />
       <OfflineSync pack={pack} />
+      {paused && (
+        <Card className="animate-fade-up border-accent" data-testid="today-paused">
+          <PauseControl pausedSince={paused.from} today={today} earliest={today} compact />
+        </Card>
+      )}
 
       {todays ? (
         <Card className="animate-fade-up flex flex-col gap-3">

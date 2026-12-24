@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     const cached = facts.get(uid);
     if (cached) return cached;
     const since = addDays(localDate(now, timezone), -400);
-    const [{ data: plan }, { data: dates }] = await Promise.all([
+    const [{ data: plan }, { data: dates }, { data: pauses }] = await Promise.all([
       admin
         .from("plans")
         .select("block_start, plan_sessions(weekday, name, position)")
@@ -47,12 +47,14 @@ export async function POST(request: Request) {
         .gte("local_date", since)
         .order("local_date", { ascending: false })
         .limit(1000),
+      admin.from("pauses").select("start_date, end_date").eq("user_id", uid),
     ]);
     const sessions = ((plan?.plan_sessions ?? []) as { weekday: number; name: string; position: number }[]).slice();
     const f = {
       plannedWeekdays: sessions.map((s) => s.weekday),
       planStart: (plan?.block_start as string | undefined) ?? null,
       doneDates: new Set((dates ?? []).map((d) => d.local_date as string)),
+      paused: (pauses ?? []).map((p) => ({ from: p.start_date as string, to: (p.end_date as string | null) ?? null })),
       sessions,
     };
     facts.set(uid, f);
@@ -66,7 +68,7 @@ export async function POST(request: Request) {
 
     // Streak: a missed day only shows once the next planned day has passed, without a sync.
     const today = localClock(now, prefs.timezone).date;
-    const streak = computeStreak(f.plannedWeekdays, [...f.doneDates], today);
+    const streak = computeStreak(f.plannedWeekdays, [...f.doneDates], today, f.paused);
     const { data: stats } = await admin.from("user_stats").select("current_streak").eq("user_id", person.id).maybeSingle();
     if (stats && stats.current_streak !== streak.current) {
       await admin.from("user_stats").update({ current_streak: streak.current, updated_at: now.toISOString() }).eq("user_id", person.id);

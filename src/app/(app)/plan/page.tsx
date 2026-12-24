@@ -26,7 +26,7 @@ export default async function PlanPage() {
   const [plan, draft] = await Promise.all([loadActivePlan(), loadDraft()]);
   const hasDraft = Boolean(draft);
   const lookup = lookupFor(data);
-  const week = plan ? blockWeek(plan.blockStart, localDate(new Date(), data.profile.timezone)) : 1;
+  const week = plan ? blockWeek(plan.blockStart, localDate(new Date(), data.profile.timezone), data.pauses) : 1;
   const phase = phaseForWeek(week);
   return (
     <>

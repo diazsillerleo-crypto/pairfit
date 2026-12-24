@@ -1,3 +1,4 @@
+import type { Pause } from "@/engine/pauses";
 /** The data the phone keeps for logging offline (stored in IndexedDB). */
 import type { ExerciseLoad } from "@/engine/loadspec";
 import type { Bests } from "@/engine/records";
@@ -57,5 +58,7 @@ export interface Pack {
   bests: Bests;
   /** Local dates with a finished workout (for streaks). */
   workoutDates: string[];
+  /** Breaks (older cached packs don't have it). */
+  pauses?: Pause[];
   savedAt: string;
 }

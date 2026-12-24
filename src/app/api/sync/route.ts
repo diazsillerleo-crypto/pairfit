@@ -134,10 +134,11 @@ export async function POST(request: Request) {
 
   let streak = null;
   if (finished.length || b.deletedWorkoutIds.length) {
-    const [{ data: profile }, { data: sessions }, { data: dates }] = await Promise.all([
+    const [{ data: profile }, { data: sessions }, { data: dates }, { data: pauses }] = await Promise.all([
       supabase.from("profiles").select("timezone").eq("id", uid).single(),
       supabase.from("plan_sessions").select("weekday, plans!inner(status)").eq("plans.status", "active"),
       supabase.from("workouts").select("local_date").eq("user_id", uid).not("finished_at", "is", null).order("local_date", { ascending: false }).limit(400),
+      supabase.from("pauses").select("start_date, end_date").eq("user_id", uid),
     ]);
     const today = localDate(new Date(), profile?.timezone ?? "America/Monterrey");
     const { data: before } = await supabase.from("user_stats").select("current_streak").eq("user_id", uid).maybeSingle();
@@ -145,6 +146,7 @@ export async function POST(request: Request) {
       (sessions ?? []).map((s) => s.weekday as number),
       (dates ?? []).map((d) => d.local_date as string),
       today,
+      (pauses ?? []).map((p) => ({ from: p.start_date as string, to: (p.end_date as string | null) ?? null })),
     );
     await supabase
       .from("user_stats")
